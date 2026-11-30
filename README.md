@@ -1,5 +1,7 @@
 # Open Universe — Preprints
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24693326.svg)](https://doi.org/10.5281/zenodo.24693326)
+
 The three substrate-campaign preprints, distributed under
 **CC BY 4.0** (see `LICENSE`). This is the citation/distribution
 repo — the canonical sources, engines, harnesses, and live docs

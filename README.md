@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24693326.svg)](https://doi.org/10.5281/zenodo.24693326)
 
-The three substrate-campaign preprints, distributed under
+The four substrate-campaign preprints, distributed under
 **CC BY 4.0** (see `LICENSE`). This is the citation/distribution
 repo — the canonical sources, engines, harnesses, and live docs
 site live in [`B-2Me/open-universe`](https://github.com/B-2Me/open-universe).
@@ -28,24 +28,35 @@ site live in [`B-2Me/open-universe`](https://github.com/B-2Me/open-universe).
   → coherent $\mathbb{C}^8$ record with a $V=1.00$ interference
   fringe (cert8). What remains stipulated: the $\mathbb{C}^4$ pair
   spinor, the von Neumann coupling form, the apparatus hash.
+- **Paper IV — The Closed 36-Byte Loop** (`paper4-closed-loop.pdf`,
+  ~11pp) — `bravais3` (Engine v3): single-particle relativistic
+  fermionic physics in a float-free `8 × int16` bispinor per site —
+  Weyl-doubling census (`112→16→2`), `m_eff = (π/2)ρ_d`
+  mass-as-medium, pointwise discrete $1/\gamma$ proper time,
+  dynamic $\mathbb{Z}_2$ gauge backreaction, and a sealed
+  $W_{\rm QUANT} = 2^{20}$ wave↔matter↔gauge loop — all in
+  36 bytes/site, with the `bondTab` Bell floor drawn explicitly.
 
 `COVER-NOTE.md` carries the reviewer-facing summary (the M1–M5
-freeze note plus the Paper III addendum).
+freeze note plus the Paper III/IV addenda).
 
 ## Verification & provenance
 
 Every headline number traces to a committed harness in the code
-repo — **8/8 gate certs pass native (gcc) and WASM (emcc)** on a
-sealed six-column ledger (`resid = 0`):
+repo — **8/8 gate certs pass native (gcc) and WASM (emcc)** on the
+Paper II/III engine; **11/11 native certs + WASM parity** on
+bravais3 (`resid_total = 0`, `mints = 0`):
 
-- Engines: `src/moore26.c`, `src/bravais.c`
-- Gates: `src/test_bravais.c`, `script/rellink/bravais-cert.mjs`
+- Engines: `src/moore26.c`, `src/bravais.c`, `src/bravais3.c`
+- Gates: `src/test_bravais.c`, `src/test_bravais3.c`,
+  `script/rellink/bravais-cert.mjs`, `script/verify-v3.mjs`
 - Manifests: each paper's Appendix A
 - Freeze points: tag `m1-m5` (Papers I–II), tag `paper3-bravais`
-  (Paper III, at `97bf79b`)
+  (Paper III, at `97bf79b`), tag `v3.0.0` (Paper IV, at `d34434b`)
 
-Live reading versions of all three papers are on the docs site
-(`/moore26-paper1`, `/bravais-paper2`, `/bravais-paper3`).
+Live reading versions of all four papers are on the docs site
+(`/moore26-paper1`, `/bravais-paper2`, `/bravais-paper3`,
+`/bravais-paper4`).
 
 ## Citing
 

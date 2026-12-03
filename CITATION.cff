@@ -19,7 +19,7 @@ preferred-citation:
   year: 2026
   doi: "10.5281/zenodo.24693326"
 abstract: >-
-  Three preprints from the open-universe substrate campaign:
+  Four preprints from the open-universe substrate campaign:
   Paper I — The Lattice Ledger (moore26, a 2-channel Moore/FCC
   cellular automaton with integer-only ledgers); Paper II — The
   Second Sheet (bravais, group-valued O_h^D frames with a dynamic
@@ -29,8 +29,13 @@ abstract: >-
   readout, a forced |4-2v_b|E_v coupling, deterministic
   microstate Born statistics, record-in-field, deferred
   conformance, and a coherent C8 record with interference
-  fringe). Native + WASM cert gate: 8/8. Engines, harnesses, and
-  the live docs site: github.com/B-2Me/open-universe.
+  fringe); Paper IV — The Closed 36-Byte Loop (bravais3, a
+  float-free int16 Dirac bispinor kernel — emergent mass,
+  discrete 1/gamma proper time, Z2 gauge backreaction, and a
+  sealed wave-matter-gauge exchange loop in 36 bytes/site).
+  Native + WASM cert gates: 8/8 (v2), 11/11 (v3). Engines,
+  harnesses, and the live docs site:
+  github.com/B-2Me/open-universe.
 keywords:
   - cellular automata
   - computational substrate

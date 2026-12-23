@@ -36,29 +36,22 @@
 \noindent \textbf{Claim under test:} relativistic field dynamics,
 gauge structure, and quantum measurement require infinitely
 divisible space and authored interaction laws. \textbf{Result:}
-the Engine v4 lattice reproduces the weak-field sector of both
-electromagnetism and gravity — cyclotron orbits, Aharonov–Bohm
-fringes, Shapiro delay, light bending, mass-blind free fall, and
-frame dragging — plus an entire funded measurement chain (click
-detectors, which-path marking, Englert complementarity, and a
-delayed-choice quantum eraser) inside a float-free, strictly local
-$384\,\mathrm{B}$-per-site integer lattice with \emph{zero authored
-force laws}. Both electromagnetism and gravity reduce to two link
-properties — universal cadence and charge-signed phase — each
-symmetric or directional; the symmetric-cadence cell forces
+an integer-only, float-free, strictly local lattice — $384$ bytes
+per site, \emph{zero authored force laws} — reproduces the
+weak-field sector of both electromagnetism and gravity (cyclotron
+orbits, Aharonov–Bohm fringes, Shapiro delay, light bending,
+mass-blind free fall, frame dragging) and a complete funded
+measurement chain, from click detectors through Englert
+complementarity ($V^2+D^2=1$, swept purely by the heat paid for
+each record) to a delayed-choice quantum eraser whose conditioned
+fringes recover at $\pm1.000$. Both interactions reduce to two
+link properties — universal cadence and charge-signed phase —
+and the symmetric-cadence cell alone forces
 $c_{\mathrm{EM}}=\alpha^2$, hence $\gamma_{\mathrm{PPN}}=1$ with no
-dial, and every recorded bit is purchased in local heat, so
-complementarity and erasure emerge as cost accounting: $V^2+D^2=1.000$
-swept by bath funding alone, and conditioned fringes restored at
-$\pm1.000$ by a post-merge choice. All 32 certification groups pass
-identically on the native and browser builds, and every reported
-number is re-derivable by one verification command at a frozen
-commit (\S\ref{sec:repro}). Observational confrontation is
-kept in the main body: the lattice's $(ka)^2$ dispersion, $\alpha^2$
-propagation law, and funded-fraction erasure land inside cavity,
-Cassini, LHAASO, and Landauer bounds, while the screened $\ell=5$
-gravitomagnetic sourcing law honestly fails the LAGEOS far-field
-comparison.
+free parameter. Every reported number is re-derivable by one
+verification command on the frozen kernel; the confrontation with
+published observational bounds — including the channel where the
+lattice honestly fails — is kept in the main body.
 \end{abstract}
 
 \section{The Charter — What Was Claimed Impossible}\label{sec:charter}
@@ -86,7 +79,9 @@ an earlier build had quietly asked the reader to believe a dial
 instead of measuring a mechanism:
 
 \begin{center}\small
-\begin{tabular}{@{}p{0.20\linewidth}p{0.33\linewidth}p{0.40\linewidth}@{}}
+\renewcommand{\arraystretch}{1.12}
+\rowcolors{2}{accent!9}{}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}@{}}
 \toprule
 \textbf{shortcut retired} & \textbf{what it assumed} &
   \textbf{the mechanism that replaced it} \\
@@ -175,6 +170,8 @@ antimatter reads the opposite sign) — each of which can act
 symmetrically in both directions or as a one-way directional bias:
 
 \begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\rowcolors{2}{accent!9}{}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}@{}}
 \toprule
  & \textbf{two-way symmetric} & \textbf{one-way directional} \\
@@ -524,6 +521,8 @@ artifact — its \emph{quantum eraser} preset is
 \section{Certification Manifest}\label{app:manifest}
 
 \begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\rowcolors{2}{accent!9}{}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.78\linewidth}@{}}
 \toprule
 \textbf{certs} & \textbf{surface sealed} \\
@@ -557,14 +556,14 @@ constant, or function in \texttt{src/weyl.c} /
 
 {\small
 \renewcommand{\arraystretch}{1.12}
-\rowcolors{2}{gray!7}{}
+\rowcolors{2}{accent!9}{}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\footnotesize\raggedright\arraybackslash}p{0.54\linewidth}@{}}
 \toprule
 \textbf{physics (this paper)} & \textbf{code (\texttt{weyl.c} /
 \texttt{desc\_clean.c})} \\
 \midrule
 \endhead
-\rowcolor{gray!16}\multicolumn{2}{@{}l}{\emph{the site record and the fields}} \\
+\rowcolor{accent!18}\multicolumn{2}{@{}l}{\emph{the site record and the fields}} \\
 \addlinespace[2pt]
 $384\,\mathrm{B}$ integer site record & \texttt{struct NodeState},
   pinned by \texttt{\_Static\_assert(sizeof(NodeState)==384)} \\
@@ -593,7 +592,7 @@ chiral $SU(2)_L$ + Higgs sector & quaternion links \texttt{W},
   chromoelectric \texttt{EW}, site Higgs \texttt{H},
   \texttt{PiH} \\
 \midrule
-\rowcolor{gray!16}\multicolumn{2}{@{}l}{\emph{ledgers and solvency}} \\
+\rowcolor{accent!18}\multicolumn{2}{@{}l}{\emph{ledgers and solvency}} \\
 \addlinespace[2pt]
 exchange quantum & \texttt{W\_QUANT} $=2^{20}$ \\
 sub-quantum banks & \texttt{waveRem}, \texttt{rhoDamp},
@@ -612,7 +611,7 @@ Gauss identity & $\sum$\texttt{rhoDamp[0]} $=2\cdot$\texttt{WHEAT};
   \texttt{gauss\_err} $=0$ site-by-site \\
 mint invariant & \texttt{weyl\_wave\_mints} $=0$ (gated) \\
 \midrule
-\rowcolor{gray!16}\multicolumn{2}{@{}l}{\emph{instruments and the
+\rowcolor{accent!18}\multicolumn{2}{@{}l}{\emph{instruments and the
 measurement chain}} \\
 \addlinespace[2pt]
 instrument bitmask & \texttt{wall}: \texttt{WALL\_DET}
@@ -644,7 +643,7 @@ WASM-side ancilla ops & \texttt{weyl\_desc\_path\_gate}
 warm-bath record aging & \texttt{weyl\_decoh\_clock} — the one
   surviving authored dial (\S\ref{sec:open}) \\
 \midrule
-\rowcolor{gray!16}\multicolumn{2}{@{}l}{\emph{harnesses and provenance}} \\
+\rowcolor{accent!18}\multicolumn{2}{@{}l}{\emph{harnesses and provenance}} \\
 \addlinespace[2pt]
 native cert suite & \texttt{src/test\_weyl.c} (W0--W31) \\
 parity harness & \texttt{script/weyl/parity.\{c,mjs\}};

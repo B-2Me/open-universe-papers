@@ -575,7 +575,8 @@ antimatter mirror $C(\psi)$ & charge conjugation — a
   zero-multiply involution on the bispinor \\
 link phase, field momentum, source &
   \texttt{A[3]} (\texttt{int64}), \texttt{E[3]}, \texttt{J[3]}
-  (\texttt{int32}); quantum \texttt{SWS} $=2^{20}$/radian \\
+  (\texttt{int32}); turn quantum \texttt{PHASE\_P} $=2^{16}$
+  (\texttt{ANGRAD} $=10430$/radian) \\
 energy-momentum flux & \texttt{T0a} per-species flux on links \\
 local rate of time $\alpha$ & \texttt{alpha}, \texttt{alphaC},
   \texttt{alphaS}, \texttt{phiVel}; screened Poisson
@@ -601,7 +602,7 @@ refusal counters & \texttt{DET\_STARVED}, \texttt{REFUSED\_J},
   \texttt{weyl\_refused\_j}, \texttt{weyl\_grav\_starved}) \\
 bank floor; ledger residual & \texttt{weyl\_wave\_remmin}
   ($=0$); \texttt{resid\_total} ($=0$) \\
-entropy channels & \texttt{ENT\_WHEAT}, \texttt{ENT\_COND},
+entropy channels & \texttt{WHEAT}, \texttt{ENT\_COND},
   \texttt{ENT\_GRAV}, \texttt{ENT\_DET}, \texttt{ENT\_DESC} —
   summed by \texttt{weyl\_entropy\_get(5)} \\
 Gauss identity & $\sum$\texttt{rhoDamp[0]} $=2\cdot$\texttt{WHEAT};
@@ -626,7 +627,7 @@ entanglement records & \texttt{desc\_clean.c}: \texttt{DCRec},
 local record gates & \texttt{dc\_cnot}, \texttt{dc\_hadamard},
   \texttt{dc\_kick\_nbr} (bath kick at seed) \\
 mobile branch carriers & \texttt{WDC[]}, \texttt{WDC\_SITE},
-  \texttt{WDC\_SIB}, \texttt{WDC\_PATH[]}, \texttt{WDC\_EV},
+  \texttt{WDC\_SIB}, \texttt{WDC\_PATH[]}, \texttt{WDC\_PATH\_EV[]},
   \texttt{WDC\_PHASE}, \texttt{WDC\_KICK}; driver
   \texttt{weyl\_desc\_mobile}, split \texttt{weyl\_desc\_split} \\
 collapse propagation & \texttt{WDC\_KICK} \texttt{+= ev + ang};

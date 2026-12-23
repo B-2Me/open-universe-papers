@@ -5,6 +5,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{array}
 \usepackage{tikz}
 \usepackage{hyperref}
@@ -33,7 +34,7 @@
 \noindent \textbf{Claim under test:} relativistic field dynamics,
 gauge structure, and quantum measurement require infinitely
 divisible space and authored interaction laws. \textbf{Result:}
-\texttt{weyl.c} (Engine v4) reproduces the weak-field sector of both
+the Engine v4 lattice reproduces the weak-field sector of both
 electromagnetism and gravity — cyclotron orbits, Aharonov–Bohm
 fringes, Shapiro delay, light bending, mass-blind free fall, and
 frame dragging — plus an entire funded measurement chain (click
@@ -65,94 +66,127 @@ The claim under test is a familiar one: that relativistic field
 dynamics, gauge structure, and quantum measurement require
 \emph{infinitely divisible} space and \emph{authored} interaction
 laws — that a discrete, integer-only, strictly local substrate must
-fall back on fitted force terms, credit, or bookkeeping cheat codes
-somewhere before it can reproduce even weak-field physics.
+fall back on fitted force terms, borrowed energy, or bookkeeping
+cheat codes somewhere before it can reproduce even weak-field
+physics.
 
-This paper reports the constructive counterexample: \texttt{weyl.c}
-(Engine v4), a float-free $384\,\mathrm{B}$-per-site integer lattice
-in which every interaction — Coulomb, cyclotron, Shapiro delay,
-frame dragging, detector clicks, and collapse — emerges from three
-local rules and \emph{zero authored force laws} (there is no
-$q(E+v\times B)$ push anywhere in the source). Five belief hacks —
-places where an earlier build asked the reader to believe a dial
-rather than measure a mechanism — were retired over the campaign:
+This paper reports the constructive counterexample: a float-free
+$384\,\mathrm{B}$-per-site integer lattice (Engine v4, source file
+\texttt{weyl.c}) in which every interaction — Coulomb repulsion,
+cyclotron orbits, Shapiro delay, frame dragging, detector clicks,
+and collapse — emerges from local accounting rules and \emph{zero
+authored force laws}. There is no $q(E+v\times B)$ push anywhere in
+the source to audit: what a field ``does'' to a particle is read
+off how the links between sites twist and throttle the particle's
+wave.
+
+Reaching that endpoint took five honest retirements — places where
+an earlier build had quietly asked the reader to believe a dial
+instead of measuring a mechanism:
 
 \begin{center}\small
 \begin{tabular}{@{}p{0.20\linewidth}p{0.33\linewidth}p{0.40\linewidth}@{}}
 \toprule
-\textbf{hack retired} & \textbf{what it did} & \textbf{what replaced it} \\
+\textbf{shortcut retired} & \textbf{what it assumed} &
+  \textbf{the mechanism that replaced it} \\
 \midrule
-\texttt{weyl\_lapse\_ppn} & a $\gamma$ dial scaling link hops by hand &
-  bilateral $\alpha_s\alpha_d$ consent — $\gamma_{\mathrm{PPN}}=1$
-  forced (M8) \\
-\texttt{DET\_KICK\_ANG} & a fixed collapse angle per click &
-  $\mathrm{ang}=64\cdot\mathrm{def}/E_{\mathrm{res}}$ — erasure tracks
-  the funded fraction (M8.1) \\
-\texttt{waveRem} credit & the lapse relaxer could overdraw the energy
-  bank & ordering-causal solvency + whole-update freeze
-  ($\mathrm{remmin}=0$ exactly) \\
-\texttt{DET\_MASK} & detectors saw an authored $\psi$-window &
-  detectors see only local $|\psi|^2$ — fringes rebuilt spatially
-  (W26) \\
-pinned \texttt{desc} table & entanglement records sat at fixed
-  coordinates under an external tick & carriers ride the per-species
-  $T_{0a}$ flux inside \texttt{weyl\_tick} (M10) \\
+a PPN $\gamma$ dial & link hops could be scaled by hand to tune the
+  light-bending factor & bilateral endpoint consent: the sender
+  throttles at $\alpha_{\mathrm{src}}$, the receiver accepts at
+  $\alpha_{\mathrm{dst}}$, so $\gamma_{\mathrm{PPN}}=1$ is forced
+  (M8) \\
+a fixed collapse angle & every detector click rotated the
+  entanglement record by the same authored amount & the kick angle
+  is the bath-funded \emph{fraction} of the settlement — erasure
+  tracks what was actually paid (M8.1) \\
+energy credit & the clock-field relaxer could overdraw the wave
+  bank mid-update & ordering-causal solvency: a site that cannot
+  pay freezes the whole update — the bank floor is exactly $0$ \\
+an authored detector window & detectors ``knew'' which wave
+  components carried the fringe & detectors see only local
+  $|\psi|^2$; the fringe is rebuilt spatially as a two-port
+  intensity split (W26) \\
+a pinned record table & entanglement bookkeeping lived at fixed
+  coordinates, clocked by an external driver & records ride the
+  species energy flux inside the same tick as everything else
+  (M10) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The certified endpoint: 32 cert groups (W0--W31), all passing
-natively and bit-identically on the WASM build, inside a
-\texttt{\_Static\_assert}-pinned $384\,\mathrm{B}$
-\texttt{NodeState}.
+The code symbols behind each row are mapped in
+Appendix~\ref{app:rosetta}. The certified endpoint: 32 cert groups
+(W0--W31), all passing natively and bit-identically on the WASM
+build, inside a $384\,\mathrm{B}$ site record whose size is
+pinned by a compile-time assertion.
 
-\section{The Engine in One Ledger}\label{sec:engine}
+\section{How the Lattice Works — Geometry and Solvency Instead of
+Pushes}\label{sec:engine}
 
-Each site carries: two $8\times\mathtt{int32}$ Q1.20 chiral
-bispinors ($\psi$, $\psi_1$); a canonical $\mathtt{int64}\,A[3]$
-$U(1)$ link holonomy with conjugate $\mathtt{int32}\,E[3]/J[3]$ on
-the same edges; an $SU(2)_L$ quaternion-link sector with site Higgs;
-a clock/lapse sector ($\alpha$, half-angle coin caches,
-\texttt{phiVel}); a gravitomagnetic $\beta[3]$ ADM shift; an
-instrument bitmask (\texttt{wall}); and the bookkeeping banks
-(\texttt{waveRem}, \texttt{rhoDamp}, \texttt{jRem}, \texttt{heat},
-\texttt{localTime}). Two accounting rules do all the physics:
+Each lattice cell holds a fixed $384$-byte integer record: a matter
+wave built from two massless left- and right-handed halves trading
+places at frequency $\mu$; link phases connecting neighbouring
+cells; a local rate of time $\alpha$; a directional drag bias
+$\boldsymbol{\beta}$; embedded instrument registers; and explicit
+sub-quantum energy banks so that nothing is ever rounded away or
+borrowed on credit. Three ideas do nearly all the work.
 
-\begin{itemize}
-\item \textbf{One quantum.} Every wave$\leftrightarrow$matter
-  $\leftrightarrow$gauge exchange settles in $W_{\mathrm{QUANT}} =
-  2^{20}$ units; sub-quantum remainders live in explicit banks and
-  can never silently mint (\texttt{wave\_mints} == 0 is a gated
-  invariant in every cert).
-\item \textbf{Solvency, not credit.} Under \texttt{strict\_thermo}
-  an empty \texttt{heat} purse refuses work: unfunded antennas
-  starve (\texttt{refused\_j}), unfunded detectors count
-  \texttt{DET\_STARVED}, unfunded lapse commits count
-  \texttt{GRAV\_STARVED}, and $\mathrm{resid\_total} = 0$ stays
-  bit-exact on every ledger.
-\end{itemize}
+\textbf{Mass is a handshake frequency.} A ``massive particle at
+rest'' is two massless chiral halves — call them $L$ and $R$, each
+trying to move at light speed in opposite handedness — trading
+places at a rate set by the mass dial $\mu$. When the two halves
+coherently point the same direction the packet moves; their overlap
+$|\langle L^\dagger R\rangle|$ \emph{is} the particle's internal
+clock amplitude, so special-relativistic time dilation is read off
+how much the two halves still agree — $1/\gamma$ falls out of the
+geometry without a single fitted factor.
 
-Everything else — speeds, bends, clicks, collapses — is downstream
-of those two rules plus the link handshake of \S\ref{sec:mirror}.
+\textbf{Electromagnetism is link phase, not force.} Each link
+carries an exact integer phase on a $2\pi$-periodic dial. A wave
+that picks up phase going one way and the opposite phase going
+back is what a magnetic field \emph{means}; a drifting phase is an
+electric field. Cyclotron curvature, Aharonov–Bohm fringes, and
+Rutherford repulsion all fall out of summing phases along paths —
+there is no force routine in the kernel.
+
+\textbf{One quantum, and solvency rather than credit.} Every
+wave$\leftrightarrow$matter$\leftrightarrow$field exchange settles
+in a single indivisible quantum ($2^{20}$ integer units);
+sub-quantum remainders live in explicit banks and can never
+silently mint — the mint counter is gated at exactly $0$ in every
+certification. And under the strict-solvency rule a cell whose
+heat purse is empty \emph{refuses} work: unfunded antennas starve,
+unfunded detectors count starved firings, unfunded clock-field
+commits are declined — while the total ledger residual stays
+bit-exact zero.
+
+Everything else — the speeds, the bends, the clicks, the
+collapses — is downstream of those rules plus the link handshake
+of \S\ref{sec:mirror}.
 
 \section{The $2\times2$ Link-Handshake Mirror}\label{sec:mirror}
 
-Electromagnetism and weak-field gravity reduce to \emph{two local
-link properties} — \emph{cadence} (how fast a link fires;
-universal, everything pays it) and \emph{phase} (how a hop twists
-the carrier; charge-signed) — each symmetric or directional:
+The paper's mathematical punchline: electromagnetism and weak-field
+gravity reduce to \emph{two local link properties} — \emph{cadence}
+(how fast a link fires; universal, everything pays it) and
+\emph{phase} (how a hop twists the carrier; charge-signed, so
+antimatter reads the opposite sign) — each of which can act
+symmetrically in both directions or as a one-way directional bias:
 
 \begin{center}\small
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}@{}}
 \toprule
  & \textbf{two-way symmetric} & \textbf{one-way directional} \\
 \midrule
-\textbf{cadence} & lapse $\alpha$: clocks slow, $c_{\mathrm{EM}}=\alpha^2$,
-  everything falls together, light bends
-  & shift $\pm\beta$: spinning flux drags light and matter at $v\approx\beta$ \\
-\textbf{phase} & $E=-dA/dt$: drift accelerates $\pm$ charges
-  oppositely (W5)
-  & closed $A$ loops: cyclotron orbits (W4), AB fringes (W3) \\
+\textbf{cadence} & gravity well — clocks slow near mass,
+  $c_{\mathrm{EM}}=\alpha^2$, everything falls together, light
+  bends
+  & frame dragging — spinning energy flux sources $\pm\beta$,
+  dragging light and matter alike at $v\approx\beta$ \\
+\textbf{phase} & electric field — uniform phase drift
+  ($E=-dA/dt$) accelerates $\pm$ charges oppositely
+  & magnetism — closed loops of directional phase steer movers
+  into cyclotron orbits and AB fringes \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -160,18 +194,30 @@ the carrier; charge-signed) — each symmetric or directional:
 Two consequences are forced, not fit.
 
 \textbf{$\gamma_{\mathrm{PPN}}=1$ with no dial.} Every link
-transfer is a bilateral handshake $ae=\alpha_s\alpha_d$, so a link's
-cost at uniform lapse is $\alpha^2$. The eigenmode audit
-(\S\ref{sec:bounds}) measures $\omega/k=\alpha^2$ to $\sim$1\% over
-$\alpha\in[0.5,1]$ — the GR isotropic-coordinate Shapiro law at
-linear order (Fig.~\ref{fig:alpha}). The same kernel produces a
-$+5$-tick Shapiro delay through an $\alpha_{\min}=0.65$ well (W21a),
-inward beam bending ($dy=-3.19$ at $b=+4$, decisively in the GR
-band after diffraction subtraction — W21b/c), and mass-blind free
-fall ($|dv|/|v_0|=0.087$ between $\mu=0.25$ and $0.50$ packets —
-the $\alpha$-gradient pulls both species through the shared coin
-geometry, so the equivalence principle is structural). $\alpha=0$
-freezes the local Hamiltonian outright (W20e).
+transfer is a \emph{bilateral handshake}: the sender throttles by
+its local rate of time $\alpha_{\mathrm{src}}$ and the receiver
+accepts at $\alpha_{\mathrm{dst}}$, so a link's cost is the product
+$\alpha_{\mathrm{src}}\alpha_{\mathrm{dst}}$ — pure two-ended
+locality, no metric postulated. At uniform lapse that product is
+$\alpha^2$; the eigenmode audit of \S\ref{sec:bounds} measures the
+wave speed $\omega/k=\alpha^2$ to $\sim$1\% over
+$\alpha\in[0.5,1]$ (Fig.~\ref{fig:alpha}), which is exactly the GR
+isotropic-coordinate light-speed law $1-(1+\gamma)\Phi$ at
+$\gamma=1$ when $\alpha\simeq1-\Phi$. No PPN parameter exists to
+turn — the bending factor is what locality produces.
+
+The same handshake reproduces the canonical weak-field checklist
+internally: a Shapiro delay of $+5$ ticks through an
+$\alpha_{\min}=0.65$ well [W21a] — the Cassini conjunction
+channel; inward beam bending of $dy=-3.19$ sites at impact
+parameter $b=+4$, decisively in the GR band after the honest
+diffraction subtraction [W21b/c] — the Eddington/VLBI channel;
+an embedded clock deep in a well broadcasting at $0.622$ of its
+flat-space reference, matching $\alpha$ [W27a] — the
+Pound–Rebka channel; and two different-mass packets falling
+together to within $|dv|/|v_0|=0.087$ [W21d/W22] — the
+Galileo/MICROSCOPE weak-equivalence channel. $\alpha=0$ freezes a
+site's whole local dynamics outright — a horizon seam, not a dial.
 
 \begin{figure}[h]
 \centering
@@ -180,15 +226,18 @@ freezes the local Hamiltonian outright (W20e).
   \draw[gray!60] (0.5,0) -- (1.02,0) (0.5,0) -- (0.5,1.05);
   \foreach \a in {0.5,0.6,0.7,0.8,0.9,1.0}
     \draw (\a,0) -- (\a,-0.012) node[below,font=\scriptsize,black] {\a};
-  \foreach \v/\lbl in {0/0,0.25/0.25,0.5/0.5,0.75/0.75,1.0/1.0}
-    \draw (0.5,\v) -- (0.493,\v) node[left,font=\scriptsize,black] {\lbl};
-  \node[font=\small] at (0.76,-0.10) {lapse $\alpha$};
-  \node[font=\small,rotate=90] at (0.455,0.55) {$\omega/k$ (links/tick)};
+  \draw (0.5,0) -- (0.493,0) node[left,font=\scriptsize,black] {0};
+  \draw (0.5,0.25) -- (0.493,0.25) node[left,font=\scriptsize,black] {0.25};
+  \draw (0.5,0.5) -- (0.493,0.5) node[left,font=\scriptsize,black] {0.5};
+  \draw (0.5,0.75) -- (0.493,0.75) node[left,font=\scriptsize,black] {0.75};
+  \draw (0.5,1.0) -- (0.493,1.0) node[left,font=\scriptsize,black] {1.0};
+  \node[font=\small,yshift=-13pt] at (0.76,-0.10) {lapse $\alpha$};
+  \node[font=\small,rotate=90] at (0.395,0.55) {$\omega/k$ (links/tick)};
   \draw[accent,thick] plot[domain=0.5:1.0,samples=50] (\x,{\x*\x});
   \draw[gray,densely dashed] plot[domain=0.5:1.0,samples=50] (\x,{sqrt(\x)});
   \draw[gray,densely dotted] plot[domain=0.5:1.0,samples=30] (\x,{\x});
   \foreach \p in {(1.0,0.9996),(0.9,0.8088),(0.8,0.6435),(0.7,0.4827),(0.6,0.3583),(0.5,0.2366)}
-    \fill[amber] \p circle(1.4pt);
+    \node[circle,fill=amber,inner sep=1.6pt] at \p {};
   \node[font=\scriptsize,accent,anchor=west] at (0.52,0.20) {$\alpha^2$ — handshake (forced)};
   \node[font=\scriptsize,gray,anchor=west] at (0.52,0.80) {$\sqrt{\alpha}$ — retracted v1};
   \node[font=\scriptsize,gray,anchor=south east] at (1.0,0.62) {$\alpha$ — linear};
@@ -201,58 +250,82 @@ $1-2\Phi$ Shapiro factor.}
 \end{figure}
 
 \textbf{$\pm\beta$ completes the mirror.} A purely multiplicative
-consent cannot drag anything; the directional-cadence cell needed a
-signed link bias sourced by the charge-blind $T_{0a}$ flux. Painted
-$\beta_x=\pm1/16$ drags Dirac packets, $C(\psi)$ twins, and EM
-eigenmodes sign-symmetrically at $v\approx\beta$ (W29a); a
-self-sourced $m=\pm1$ vortex grows a sign-flipping $\beta_t$ ring at
-the locked $G_\beta=4G_{\mathrm{GRAV}}$ linearized-GR ratio (W29b);
-a cold vortex starves all commits ($\mathrm{GRAV\_STARVED}=455{,}913$,
-$\beta_t\equiv0$, W29c).
+consent ($\alpha_{\mathrm{src}}\alpha_{\mathrm{dst}}=
+\alpha_{\mathrm{dst}}\alpha_{\mathrm{src}}$) cannot drag anything;
+the directional-cadence cell needed a \emph{signed} link bias
+$\boldsymbol{\beta}$ sourced by the local energy-momentum flux —
+the cadence-channel twin of what link phase already does for
+magnetism. The crucial physical contrast: cadence is
+\emph{charge-blind}, so $\beta$ drags light, matter, and antimatter
+identically — where a magnetic phase mirrors antimatter, a frame
+drag does not. Painted uniform $\beta_x=\pm1/16$ drags wave
+packets, charge-conjugated twins, and EM eigenmodes
+sign-symmetrically at $v\approx\beta$ [W29a]; a self-sourced
+spinning $m=\pm1$ vortex grows a sign-flipping $\beta_t$ ring at
+exactly the linearized-GR gravitomagnetic ratio
+$G_\beta=4G_{\mathrm{GRAV}}$ [W29b]; and a cold vortex — no heat to
+pay the commits — drags nothing at all ($455{,}913$ declined
+commits, $\beta_t\equiv0$) [W29c]. \S\ref{sec:bounds} says honestly
+where the $\beta(r)$ profile fails the LAGEOS far-field comparison.
 
 \section{Measurement as a Locally Paid Transaction}\label{sec:meas}
 
-Because the instruments — funded click detectors
-(\texttt{WALL\_DET}), non-absorbing which-path sensors
-(\texttt{WALL\_WP}), beat counters, a Dirac clock transmitter, and
-the \texttt{desc\_clean} entanglement records — live inside the
-\emph{same} solvency ledger as the fields, the entire
-fringe$\to$which-path$\to$eraser chain derives from one rule:
+The paper's second pillar is its quantum-foundations content, and
+it rests on one architectural fact: the instruments are made of the
+same cells as the fields. Click detectors, a non-absorbing
+which-path sensor, beat counters, a radio transmitter driven by a
+packet's own internal clock, and the entanglement bookkeeping
+records all live inside the same solvency ledger — so the entire
+fringe$\to$which-path$\to$eraser chain derives from a single rule:
 \textbf{a record is a purchase whose receipt is settled in local
 heat.}
 
-\textbf{Operational readouts.} W26's bath-funded detectors click the
-AB XOR port pair directly ($\Phi=0$-bright vs $\pi$-bright,
-$\mathrm{gauss\_err}=0$ site-by-site) — the fringe is read by
-instruments, not by the test harness. W27a measures gravitational
-redshift $tx/ref=0.622\approx\alpha$ with integer counters only;
-W27b's two-plane fall is downhill-biased ($45/8$, $27/11$ vs flat
-$30/30$) with click-clock $\eta=0$.
+\textbf{The lattice reads itself.} Bath-funded absorber detectors
+click the Aharonov–Bohm port pair directly — $\Phi=0$ bright on
+one site, $\Phi=\pi$ bright on the other, with the Gauss ledger
+closing site-by-site — so the fringe is read by instruments, not
+by the test harness [W26]. Embedded counters measure gravitational
+redshift ($0.622\approx\alpha$) and a two-plane drop that falls
+downhill-biased ($45/8$ and $27/11$ clicks versus a flat $30/30$
+control) with zero click-clock non-universality [W27a/b].
 
-\textbf{Collapse follows the paid fraction (W28).} On one pulse
-train: cold vacuum $0$ clicks, $S=2.828$; self-funded clicks
-($\mathrm{def}=0$) fire $39\times$ yet leave $\mathrm{evF}=0$,
-$S=2.828$ — a click the bath didn't pay for cannot touch the
-record; partial funding $\mathrm{evF}=0.103$, $S=2.067$; full bath
-funding $\mathrm{evF}\to1$, $S=0.000$. $S$ falls monotone in
-$\mathrm{def}/E_{\mathrm{res}}$ — Landauer topology inside one
-integer ledger.
+\textbf{Collapse is a purchase.} Take a Bell pair whose CHSH
+correlator sits at the Tsirelson value $S=2\sqrt2\approx2.828$
+— recall that any classical local hidden-variable model caps at
+$S\le2$, so $S$ quantifies how non-classical the surviving
+correlation is. Now fire an 80-pulse train at an embedded detector
+on one side [W28]. In cold vacuum the detector cannot pay its
+settlement: it refuses all 80 times, and $S=2.828$ survives
+untouched. A \emph{self-funded} click — the arriving wave's own
+energy covers the whole latch, zero bath deficit — registers
+$39\times$, yet still leaves $S=2.828$: a record the environment
+did not pay for cannot erase correlation. Partially funded pulses
+collapse partially ($S=2.067$ at funded fraction $\approx0.10$);
+fully bath-funded pulses erase the correlation entirely
+($S\to0$). The collapse depth falls strictly monotone in the
+funded fraction of the settlement — Landauer's ``erasure costs
+heat'' rendered as literal integer cost accounting inside one
+ledger.
 
-\textbf{Mobile carriers and the eraser (W30--W31).} Desc records
-ride the species $T_{0a}$ rails at $L_\infty\le1$/tick, swap only on
-real collisions (all four herald sectors $S_{\mathrm{cond}}=2.8284$,
-$S_{\mathrm{uncond}}=0$), and split into branch-tagged siblings that
-enclose a painted $A_x$ holonomy: ports $(1\pm V\cos\Phi)/2$ track
-$1.000/0.854/0.500/0.000$ exactly (Fig.~\ref{fig:ports}). A funded
-\texttt{WALL\_WP} sweeps Englert complementarity by funding alone —
-Fig.~\ref{fig:englert} — while the spin record stays Bell-intact
-($S>2.80$); a single-site funded \texttt{WALL\_DET} collapses
-$S=0.000$ via $\mathrm{argmax}(\mathrm{WDC\_KICK})$. W31c is the
-delayed-choice finish: a local \texttt{dc\_cnot} to a fresh ancilla
-\emph{mid-flight} kills the merge fringe itself ($V=0.000$, ports
-$0.500/0.500$); a post-merge \texttt{dc\_hadamard} restores
-$V_{\mathrm{cond}}(\pm1)=\pm1.000$ — unless the ancilla paid the
-bath first ($0.000/0.000$, irreversible).
+\textbf{Complementarity, swept by funding alone.} Split one
+carrier's bookkeeping record into two branch-tagged siblings —
+one shared spin record carried by two path records — riding
+opposite directions around a flux ring until they re-collide
+[W31a]. Each hop accrues the Peierls phase of the enclosed
+holonomy; at first contact the merge publishes port probabilities
+$(1\pm V\cos\Phi)/2$ that track
+$1.000/0.854/0.500/0.000$ exactly (Fig.~\ref{fig:ports}). This is
+the recombination weight of \emph{indistinguishable branch
+histories} — a bookkeeping fringe, deliberately distinct from the
+raw wave-intensity fringe of [W26b]. Now place a non-absorbing
+which-path sensor on one arm: it senses the passing branch without
+swallowing it, and the \emph{more bath heat funds its click, the
+more path-tagging it buys} — visibility falls
+$V=1.00\to0.573\to0.001$ while measured path distinctness rises
+$D^2=0\to0.671\to1.000$, with Englert's identity
+$V^2+D^2=1.000$ holding on every arm (Fig.~\ref{fig:englert}) —
+all while the remote Bell pair stays at $S>2.80$:
+distinguishability lives in the books, not the wave.
 
 \begin{figure}[h]
 \centering
@@ -263,19 +336,22 @@ bath first ($0.000/0.000$, irreversible).
   \draw (0.7854,0) -- (0.7854,-0.012) node[below,font=\scriptsize,black] {$\pi/4$};
   \draw (1.5708,0) -- (1.5708,-0.012) node[below,font=\scriptsize,black] {$\pi/2$};
   \draw (3.1416,0) -- (3.1416,-0.012) node[below,font=\scriptsize,black] {$\pi$};
-  \foreach \v/\lbl in {0/0,0.25/0.25,0.5/0.5,0.75/0.75,1.0/1.0}
-    \draw (0,\v) -- (-0.02,\v) node[left,font=\scriptsize,black] {\lbl};
-  \node[font=\small] at (1.6,-0.13) {enclosed holonomy $\Phi$};
-  \node[font=\small,rotate=90] at (-0.16,0.55) {port0 weight};
+  \draw (0,0) -- (-0.02,0) node[left,font=\scriptsize,black] {0};
+  \draw (0,0.25) -- (-0.02,0.25) node[left,font=\scriptsize,black] {0.25};
+  \draw (0,0.5) -- (-0.02,0.5) node[left,font=\scriptsize,black] {0.5};
+  \draw (0,0.75) -- (-0.02,0.75) node[left,font=\scriptsize,black] {0.75};
+  \draw (0,1.0) -- (-0.02,1.0) node[left,font=\scriptsize,black] {1.0};
+  \node[font=\small,yshift=-10pt] at (1.6,-0.10) {enclosed holonomy $\Phi$};
+  \node[font=\small,rotate=90] at (-0.34,0.55) {port 0 weight};
   \draw[accent,thick] plot[domain=0:3.1416,samples=60] (\x,{(1+cos(\x r))/2});
   \foreach \p in {(0,1.000),(0.7854,0.854),(1.5708,0.500),(3.1416,0.000)}
-    \fill[amber] \p circle(1.4pt);
+    \node[circle,fill=amber,inner sep=1.6pt] at \p {};
   \foreach \p/\lbl in {(0.06,1.000)/1.000,(0.80,0.854)/0.854,(1.62,0.500)/0.500,(3.20,0.02)/0.000}
     \node[font=\scriptsize,amber,anchor=south west] at \p {\lbl};
   \node[font=\scriptsize,accent,anchor=west] at (1.7,0.82) {$(1+\cos\Phi)/2$};
 \end{tikzpicture}
 \caption{Branch-tag interferometry: sibling path records enclose the
-painted $A_x$ ring; the merge publishes
+painted flux ring; the merge publishes
 $\mathrm{port0}=(1+V\cos\Phi)/2$ with $V=1.000$ cold — the
 bookkeeping fringe of indistinguishable branch histories.}
 \label{fig:ports}
@@ -286,120 +362,165 @@ bookkeeping fringe of indistinguishable branch histories.}
 \begin{tikzpicture}[xscale=2.6,yscale=4.2]
   % x: arm index 0..3 -> 0..7.8cm, y 0..1.1
   \draw[gray!60] (-0.15,0) -- (3.2,0) (0,0) -- (0,1.1);
-  \foreach \i/\lbl in {0/cold,1/self,2/partial,3/full}
-    \draw (\i,0) -- (\i,-0.012) node[below,font=\scriptsize,black] {\lbl};
-  \foreach \v/\lbl in {0/0,0.25/0.25,0.5/0.5,0.75/0.75,1.0/1.0}
-    \draw (0,\v) -- (-0.02,\v) node[left,font=\scriptsize,black] {\lbl};
-  \node[font=\small] at (1.5,-0.15) {arm-1 sensor funding};
-  \node[font=\small,rotate=90] at (-0.16,0.55) {$V,\;D^2$};
+  \draw (0,0) -- (0,-0.012) node[below,font=\scriptsize,black] {cold};
+  \draw (1,0) -- (1,-0.012) node[below,font=\scriptsize,black] {self};
+  \draw (2,0) -- (2,-0.012) node[below,font=\scriptsize,black] {partial};
+  \draw (3,0) -- (3,-0.012) node[below,font=\scriptsize,black] {full};
+  \draw (0,0) -- (-0.02,0) node[left,font=\scriptsize,black] {0};
+  \draw (0,0.25) -- (-0.02,0.25) node[left,font=\scriptsize,black] {0.25};
+  \draw (0,0.5) -- (-0.02,0.5) node[left,font=\scriptsize,black] {0.5};
+  \draw (0,0.75) -- (-0.02,0.75) node[left,font=\scriptsize,black] {0.75};
+  \draw (0,1.0) -- (-0.02,1.0) node[left,font=\scriptsize,black] {1.0};
+  \node[font=\small,yshift=-11pt] at (1.5,-0.10) {arm-1 sensor funding};
+  \node[font=\small,rotate=90] at (-0.36,0.55) {$V,\;D^2$};
   \draw[accent,thick] (0,1.000) -- (1,1.000) -- (2,0.573) -- (3,0.001);
   \draw[amber,thick]   (0,0.000) -- (1,0.000) -- (2,0.671) -- (3,1.000);
   \draw[leaf,densely dashed] (0,1.000) -- (1,1.000) -- (2,0.999) -- (3,1.000);
-  \foreach \p in {(0,1.000),(1,1.000),(2,0.573),(3,0.001)} \fill[accent] \p circle(1.4pt);
-  \foreach \p in {(0,0.000),(1,0.000),(2,0.671),(3,1.000)} \fill[amber] \p circle(1.4pt);
-  \foreach \p in {(0,1.000),(1,1.000),(2,0.999),(3,1.000)} \draw[leaf] \p circle(1.2pt);
+  \foreach \p in {(0,1.000),(1,1.000),(2,0.573),(3,0.001)}
+    \node[circle,fill=accent,inner sep=1.6pt] at \p {};
+  \foreach \p in {(0,0.000),(1,0.000),(2,0.671),(3,1.000)}
+    \node[circle,fill=amber,inner sep=1.6pt] at \p {};
+  \foreach \p in {(0,1.000),(1,1.000),(2,0.999),(3,1.000)}
+    \node[circle,draw=leaf,thick,inner sep=1.3pt] at \p {};
   \node[font=\scriptsize,accent,anchor=west] at (0.1,0.86) {visibility $V$};
   \node[font=\scriptsize,amber,anchor=west] at (0.1,0.12) {path info $D^2$};
-  \node[font=\scriptsize,leaf,anchor=west] at (1.2,1.04) {$V^2+D^2=1.000$ every arm};
+  \node[font=\scriptsize,leaf,anchor=west] at (0.05,1.05) {$V^2+D^2=1.000$ every arm};
 \end{tikzpicture}
-\caption{W31b: complementarity swept purely by bath funding on one
-non-absorbing \texttt{WALL\_WP} sensor. The self-funded arm is the
-ledger's point: $39$ clicks at $\mathrm{def}=0$ leave
-$V=1.000$ — unpaid sensing cannot mark the path.}
+\caption{Complementarity swept purely by bath funding on one
+non-absorbing which-path sensor [W31b]. The self-funded arm is the
+ledger's point: $88$ sensing events, each settled at zero bath
+deficit ($\mathrm{def}=0$), leave $V=1.000$ — a mark the bath
+didn't pay for cannot tag the path.}
 \label{fig:englert}
 \end{figure}
+
+\textbf{The delayed-choice eraser.} If the passing branch instead
+exchanges its path information \emph{reversibly} with a fresh local
+quantum register — a coherent controlled-not coupling, paying zero
+thermal heat — the recombination fringe disappears on arrival:
+$V=0.000$, ports $0.500/0.500$ at the merge itself [W31c]. Reading
+that register in a rotated basis \emph{after} recombination —
+Wheeler's delayed choice — sorts the outcomes into two
+complementary fringes restored at $V_{\mathrm{cond}}(\pm1)=\pm1.000$.
+But if the register first dissipates heat to a warm bath, the
+conditional recovery vanishes irreversibly ($0.000/0.000$):
+erasure is possible exactly to the extent that the mark was
+\emph{not} thermally paid for. Nothing in this chain is simulated
+by reference to ``measurement'' — every step is a funded local
+transaction on surviving records, which is precisely why it is
+useful: it makes the cost accounting of complementarity and
+erasure explicit, in integer units, under one ledger.
 
 \section{Confronting the Real Bounds}\label{sec:bounds}
 
 The counterexample earns its keep by risking falsification. The
-post-M10.1 audit measures each channel on clean torus plane waves
-($k=(2\pi/D)n$, two-exponential $\omega$ fits — not centroids; both
-v1 centroid readings are publicly retracted):
+post-retraction audit measures each channel on clean torus plane
+waves ($k=(2\pi/D)n$, two-exponential $\omega$ fits — not packet
+centroids; both v1 centroid readings are publicly retracted), then
+puts the result next to the published bound:
 
-\begin{center}\small
-\begin{tabular}{@{}p{0.17\linewidth}p{0.30\linewidth}p{0.22\linewidth}p{0.23\linewidth}@{}}
-\toprule
-\textbf{channel} & \textbf{engine measurement} & \textbf{bound} &
-  \textbf{verdict} \\
-\midrule
-dispersion $c_2(\hat k)$ & exactly
-  $(ka)^2(\tfrac14-\sum\hat k^4)/24$; IR-isotropic, \emph{no} $O(k)$
-  term; massless Dirac $\omega=k$ to $10^{-6}$ &
-  cavity $|\Delta c_\theta/c|\lesssim10^{-18}$; LHAASO
-  $E_{QG,2}\gtrsim6.9\times10^{11}\,\mathrm{GeV}$ &
-  \textbf{PASS} — pure $(ka)^2$ tail; $a\lesssim10^{-15}$--$10^{-16}\,\mathrm{m}$ (cavities), $10^{-27}\,\mathrm{m}$ (LHAASO) \\
-$\alpha$-scaling & $\omega/k=\alpha^2$ to $\sim$1\%; handshake
-  $\alpha_s\alpha_d=\bar\alpha^2-(\nabla\alpha)^2/4$ exact &
-  Cassini $\gamma{-}1=(2.1\pm2.3)\times10^{-5}$ &
-  \textbf{PASS at linear order} — $\gamma_{\mathrm{PPN}}=1$;
-  residual $O((\nabla\alpha)^2)\sim10^{-38}$ \\
-Landauer & erasure $\propto$ funded fraction
-  ($\mathrm{evF}$: $0.33\to1.0$ full, $0.103$ partial, $0$
-  self-funded) & trapped-ion $\sim kT\ln2$/bit &
-  structural match — no $kT$ observable to fix the constant \\
-$\beta_t(r)$ & sign tracks winding, $m{=}0$ quenches, peak at
-  source ring, screened far field & LAGEOS $\sim31$ mas/yr &
-  \textbf{qualitative only} — Yukawa $\ell{=}5$, not $J/r^3$ \\
-\bottomrule
-\end{tabular}
-\end{center}
+\begin{itemize}
+\item \textbf{Dispersion vs.\ cavities and LHAASO.} Cryogenic
+  optical cavities bound directional speed-of-light anisotropy
+  ($|\Delta c_\theta/c|\lesssim10^{-18}$), and LHAASO's multi-TeV
+  gamma-ray-burst arrival timing bounds energy-dependent light
+  speed ($E_{\mathrm{QG},2}\gtrsim6.9\times10^{11}\,\mathrm{GeV}$).
+  The lattice's dispersion is exactly
+  $(ka)^2(\tfrac14-\sum\hat k^4)/24$ — infrared-isotropic, with
+  \emph{no} linear-$k$ Lorentz-violating term and massless
+  $\omega=k$ to $10^{-6}$ — so only the quadratic tail reaches
+  data: it implies lattice-spacing ceilings
+  $a\lesssim10^{-15}$--$10^{-16}\,\mathrm{m}$ (cavities) and
+  $\sim10^{-27}\,\mathrm{m}$ (LHAASO). \textbf{PASS.}
+\item \textbf{The $\alpha^2$ law vs.\ Cassini.} Cassini's 2002
+  solar-conjunction radio delay measured
+  $\gamma-1=(2.1\pm2.3)\times10^{-5}$. Here $\gamma_{\mathrm{PPN}}=1$
+  is forced by the handshake itself, with a checked residual of
+  $O((\nabla\alpha)^2)\sim10^{-38}$ at solar-system gradients.
+  \textbf{PASS at linear order.}
+\item \textbf{Erasure vs.\ Landauer calorimetry.} Trapped-ion and
+  colloidal experiments find $\sim k_BT\ln2$ per erased bit. The
+  lattice matches the \emph{topology} — erasure strictly
+  proportional to the funded fraction — but has no temperature
+  observable to fix the constant. \textbf{Structural match.}
+\item \textbf{Frame dragging vs.\ LAGEOS.} LAGEOS/LARES measure
+  $\sim31\,\mathrm{mas/yr}$ of $J/r^3$ nodal precession. The
+  lattice's $\beta$ sources through a deliberately
+  \emph{screened} Poisson kernel ($\ell=5$ — unscreened $\nabla^2$
+  has no solution on a periodic box with net source), so the far
+  field is Yukawa, not $J/r^3$, and no $32^3$ box contains a far
+  field at all. \textbf{Qualitative only — the honest seam.}
+\end{itemize}
 
-Honest seams kept: the $\alpha$/$\beta$ sourcing kernels are
-screened Poisson (deliberate — unscreened $\nabla^2$ has no
-solution on a periodic box with net source); the Landauer sector
-has no temperature observable; and no $32^3$ box reaches the
+The honest seams stay in the main body rather than the footnotes:
+the sourcing kernels are screened by construction, the Landauer
+sector lacks a temperature scale, and no box this size reaches the
 $ka\sim10^{-15}$ regime the bounds probe. The claim is about
-measured discrete laws.
+\emph{measured discrete laws}.
 
 \section{Architectural Generality}\label{sec:general}
 
-The same site budget already carries, with bit-exact seals:
-compact-Wilson $U(1)$ monopoles (a $1.2P$ fractional-flux plaquette
-relaxes into a quantized $-1/+1$ pair — W9c); chiral $SU(2)_L$
-Yang--Mills with $Q8$-exact dynamical gauge invariance
-($0/45{,}056$ mismatched fields — W12/W17), emergent maximal parity
-violation (W13), $e_L\leftrightarrow\nu_L$ flavor rotation at $48\%$
-(W14), Higgs-restored gauge invariance (W15), non-Abelian
-self-sourcing (W16), an emergent $m_W$ screening gap
-($2m_W=1.218$/site — W18), and $j_W\to EW$ backreaction (W24).
-These certify that the ledger scales to non-Abelian structure; they
-do \emph{not} claim a complete weak sector — Weinberg mixing,
+The site budget is not tuned to electromagnetism plus gravity; the
+same 384 bytes already carry, with bit-exact seals: quantized flux
+on the compact phase lattice — a fractional $1.2$-flux plaquette
+relaxes into a DeGrand–Toussaint monopole pair [W9c]; a chiral
+non-Abelian gauge sector in which only the left-handed halves of
+the wave couple — parity violation for free, $L$ bending while
+$R$ stays dead straight [W13]; gauge links that carry their own
+charge, so two orthogonal color seeds generate the third — the
+non-Abelian self-interaction impossible in any $U(1)$ theory
+[W16]; a Higgs-like condensate that restores exact gauge
+invariance and opens an emergent screening gap $2m_W=1.218$ per
+site [W15/W18]; and left-handed flavor mixing at $48\%$
+[W14], with fermion current backreacting on the gauge field [W24].
+These certify that the ledger scales to non-Abelian structure —
+they do \emph{not} claim a complete weak sector: Weinberg mixing,
 hypercharge anomalies, and flavor generations are all absent.
 
 \section{What Remains Stipulated}\label{sec:open}
 
+The counterexample is bounded; the stipulated items are listed so
+they can be falsified in turn:
+
 \begin{itemize}
-\item \textbf{Static stencil.} $\alpha$/$\beta$ are damped
-  screened-Poisson fields on a fixed grid — no dynamical metric, no
-  tensor wave, no $+/\times$ polarization. Radiating $\phi/\beta$
-  (or a per-axis link metric) is the open Engine v5 wall.
-\item \textbf{No pair production.} $\psi$/$\psi_1$ are
-  single-particle waves; nothing yet tears a real $+q/{-}q$ pair
-  from a strong field — the second open wall.
-\item \textbf{Bookkeeping, not amplitudes.} \texttt{desc\_clean}
-  records track Pauli structure contractively; the Born rule enters
-  only through engineered $|\psi|^2$-weighted click probabilities.
-\item \textbf{Surviving dial.} \texttt{weyl\_decoh\_clock} remains
-  as an honest authored coupling for warm-bath aging — kept, not
+\item \textbf{Static stencil.} $\alpha$ and $\beta$ are damped
+  screened-Poisson fields on a fixed neighbourhood graph — there
+  is no dynamical metric, no tensor gravitational wave, no
+  $+/\times$ polarization. Radiating $\phi/\beta$ (or a per-axis
+  link metric) is the first open Engine v5 wall.
+\item \textbf{No pair production.} Both matter waves are
+  single-particle objects; nothing yet tears a real $+q/{-}q$ pair
+  out of a strong field. Schwinger production needs a funded,
+  strictly local vacuum-breakdown channel — the second open wall.
+\item \textbf{Bookkeeping, not amplitudes.} The entanglement
+  records track spin and parity structure contractively; the Born
+  rule enters only through the engineered $|\psi|^2$-weighted
+  click probabilities of the funded detectors.
+\item \textbf{One surviving dial.} A single authored coupling for
+  warm-bath record aging remains on the ledger — declared, not
   hidden.
-\item \textbf{Lattice spacing unmeasured.} The $a$ bounds of
+\item \textbf{Lattice spacing unmeasured.} The
+  $a\lesssim10^{-15}$--$10^{-27}\,\mathrm{m}$ ceilings of
   \S\ref{sec:bounds} bound the regulator, not the substrate.
 \end{itemize}
 
 \section{Reproducibility}\label{sec:repro}
 
-\texttt{node script/verify-weyl.mjs} runs the native W0--W31 cert
-suite (gcc, $\sim$10\,min), the 8-leg native$\leftrightarrow$WASM
-parity seal ($\mathrm{hash8}=9712397341367763785$ both sides), and
-the provenance gate (\texttt{weyl\_gitrev} baked into
-\texttt{wasm/flux/flux.js} must equal \texttt{git log -1 --
-src/weyl.c} = \texttt{b3538be}). The live demo at
-\texttt{planckfield.site/flux-demo} runs the identical artifact —
-the \emph{quantum eraser} preset is \S\ref{sec:meas}'s W31 chain
-with all seven sensor modes exposed.
+One command — \texttt{node script/verify-weyl.mjs} — runs the
+native W0--W31 cert suite (gcc, $\sim$10\,min), the 8-leg
+native$\leftrightarrow$WASM parity seal
+($\mathrm{hash8}=9712397341367763785$ on both sides), and a
+provenance gate that refuses to pass unless the engine revision
+baked into the shipped WASM artifact equals the kernel's
+last-touch commit \texttt{b3538be} (read back by
+\texttt{git log -1} on \texttt{src/weyl.c}). The live
+demo at \texttt{planckfield.site/flux-demo} runs the identical
+artifact — its \emph{quantum eraser} preset is
+\S\ref{sec:meas}'s W31 chain with all seven sensor modes exposed.
 
 \appendix
-\section{Certification Manifest}
+
+\section{Certification Manifest}\label{app:manifest}
 
 \begin{center}\small
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.78\linewidth}@{}}
@@ -424,6 +545,116 @@ parity $\times8$ & native$\leftrightarrow$WASM bit-seal of every
 \bottomrule
 \end{tabular}
 \end{center}
+
+\section{Implementation Rosetta Stone}\label{app:rosetta}
+
+Every physical concept in \S\S\ref{sec:charter}--\ref{sec:open}
+maps to committed code. This table is the code-level reviewer's
+path back: physical term on the left, the exact struct field,
+constant, or function in \texttt{src/weyl.c} /
+\texttt{src/desc\_clean.c} on the right.
+
+{\small
+\begin{longtable}{@{}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
+\toprule
+\textbf{physics (this paper)} & \textbf{code (\texttt{weyl.c} /
+\texttt{desc\_clean.c})} \\
+\midrule
+\endhead
+\multicolumn{2}{@{}l}{\emph{the site record and the fields}} \\
+\addlinespace[2pt]
+$384\,\mathrm{B}$ integer site record & \texttt{struct NodeState},
+  pinned by \texttt{\_Static\_assert(sizeof(NodeState)==384)} \\
+$L$/$R$ chiral halves; species doublet &
+  \texttt{psi[8]}, \texttt{psi1[8]} — $8\times$\texttt{int32}
+  Q1.20 bispinors per species \\
+mass dial $\mu$; handshake frequency & \texttt{weyl\_setmu},
+  \texttt{weyl\_setmu\_s}; chiral coin stride $\propto\mu$ \\
+proper-time clock $|\langle L^\dagger R\rangle|$ &
+  \texttt{coh} / \texttt{xi2} registers \\
+antimatter mirror $C(\psi)$ & charge conjugation — a
+  zero-multiply involution on the bispinor \\
+link phase, field momentum, source &
+  \texttt{A[3]} (\texttt{int64}), \texttt{E[3]}, \texttt{J[3]}
+  (\texttt{int32}); quantum \texttt{SWS} $=2^{20}$/radian \\
+energy-momentum flux & \texttt{T0a} per-species flux on links \\
+local rate of time $\alpha$ & \texttt{alpha}, \texttt{alphaC},
+  \texttt{alphaS}, \texttt{phiVel}; screened Poisson
+  \texttt{GRAV\_LAP2}$=25$ ($\ell=5$) \\
+drag bias $\beta$ & \texttt{beta[3]}, \texttt{betaVel[3]} (ADM
+  shift); sourcing ratio \texttt{G\_BETA}$=4\cdot$\texttt{G\_GRAV} \\
+bilateral handshake $\alpha_s\alpha_d$ & link-hop consent
+  product inside the tick kernels (retired dial:
+  \texttt{weyl\_lapse\_ppn}) \\
+chiral $SU(2)_L$ + Higgs sector & quaternion links \texttt{W},
+  chromoelectric \texttt{EW}, site Higgs \texttt{H},
+  \texttt{PiH} \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{ledgers and solvency}} \\
+\addlinespace[2pt]
+exchange quantum & \texttt{W\_QUANT} $=2^{20}$ \\
+sub-quantum banks & \texttt{waveRem}, \texttt{rhoDamp},
+  \texttt{jRem}, \texttt{heat}, \texttt{localTime} \\
+solvency gate & \texttt{STRICT\_THERMO}
+  (\texttt{weyl\_strict\_thermo}) \\
+refusal counters & \texttt{DET\_STARVED}, \texttt{REFUSED\_J},
+  \texttt{GRAV\_STARVED} (\texttt{weyl\_det\_starved},
+  \texttt{weyl\_refused\_j}, \texttt{weyl\_grav\_starved}) \\
+bank floor; ledger residual & \texttt{weyl\_wave\_remmin}
+  ($=0$); \texttt{resid\_total} ($=0$) \\
+entropy channels & \texttt{ENT\_WHEAT}, \texttt{ENT\_COND},
+  \texttt{ENT\_GRAV}, \texttt{ENT\_DET}, \texttt{ENT\_DESC} —
+  summed by \texttt{weyl\_entropy\_get(5)} \\
+Gauss identity & $\sum$\texttt{rhoDamp[0]} $=2\cdot$\texttt{WHEAT};
+  \texttt{gauss\_err} $=0$ site-by-site \\
+mint invariant & \texttt{weyl\_wave\_mints} $=0$ (gated) \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{instruments and the measurement
+chain}} \\
+\addlinespace[2pt]
+instrument bitmask & \texttt{wall}: \texttt{WALL\_DET}
+  (\texttt{0x01} absorbing detector), \texttt{WALL\_WP}
+  (\texttt{0x10} non-absorbing which-path sensor),
+  \texttt{WALL\_CLK\_*}, \texttt{WALL\_TX\_DIRAC} \\
+click config; click count & \texttt{weyl\_det\_cfg(q\_res,
+  q\_trig, dead)}; \texttt{weyl\_det\_clicks(x,y,z)},
+  \texttt{weyl\_det\_latched()} \\
+funded fraction of a latch & \texttt{def/E\_res} — kick angle
+  \texttt{ang} $=$ \texttt{def}$\cdot64/$\texttt{E\_res} \\
+entanglement records & \texttt{desc\_clean.c}: \texttt{DCRec},
+  \texttt{dc\_pack}/\texttt{dc\_unpack}, \texttt{dc\_commit\_z},
+  \texttt{dc\_birth\_tag}, \texttt{dc\_norm2} \\
+local record gates & \texttt{dc\_cnot}, \texttt{dc\_hadamard},
+  \texttt{dc\_kick\_nbr} (bath kick at seed) \\
+mobile branch carriers & \texttt{WDC[]}, \texttt{WDC\_SITE},
+  \texttt{WDC\_SIB}, \texttt{WDC\_PATH[]}, \texttt{WDC\_EV},
+  \texttt{WDC\_PHASE}, \texttt{WDC\_KICK}; driver
+  \texttt{weyl\_desc\_mobile}, split \texttt{weyl\_desc\_split} \\
+collapse propagation & \texttt{WDC\_KICK} \texttt{+= ev + ang};
+  recombination keeps \texttt{argmax(WDC\_KICK)} \\
+merge readouts & \texttt{weyl\_desc\_merges},
+  \texttt{weyl\_desc\_vis}, \texttt{weyl\_desc\_port},
+  \texttt{weyl\_desc\_dist2}, \texttt{weyl\_desc\_overlap},
+  \texttt{weyl\_desc\_overlap\_cond} \\
+WASM-side ancilla ops & \texttt{weyl\_desc\_path\_gate}
+  (mint/cnot/hadamard/kick) \\
+warm-bath record aging & \texttt{weyl\_decoh\_clock} — the one
+  surviving authored dial (\S\ref{sec:open}) \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{harnesses and provenance}} \\
+\addlinespace[2pt]
+native cert suite & \texttt{src/test\_weyl.c} (W0--W31) \\
+parity harness & \texttt{script/weyl/parity.\{c,mjs\}};
+  \texttt{hash8}$=9712397341367763785$ \\
+one-command gate & \texttt{script/verify-weyl.mjs} \\
+baked revision & \texttt{weyl\_gitrev} $=$
+  \texttt{b3538be}, baked into
+  \texttt{docs/public/wasm/flux/flux.js} (\texttt{createFlux}) \\
+live instrument & \texttt{docs/.vitepress/flux/} →
+  \texttt{planckfield.site/flux-demo} \\
+\bottomrule
+\end{longtable}
+}
 
 \noindent\emph{Engine:} \texttt{src/weyl.c} + \texttt{src/desc\_clean.c}
 (float-free, no external deps). \emph{Certs:}

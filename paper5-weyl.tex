@@ -8,6 +8,7 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{tikz}
+\usepackage[scale=0.92]{sourcecodepro}
 \usepackage{hyperref}
 \usepackage{xcolor}
 \definecolor{ink}{HTML}{24292f}
@@ -555,7 +556,7 @@ constant, or function in \texttt{src/weyl.c} /
 \texttt{src/desc\_clean.c} on the right.
 
 {\small
-\begin{longtable}{@{}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\footnotesize\raggedright\arraybackslash}p{0.54\linewidth}@{}}
 \toprule
 \textbf{physics (this paper)} & \textbf{code (\texttt{weyl.c} /
 \texttt{desc\_clean.c})} \\
@@ -656,11 +657,11 @@ live instrument & \texttt{docs/.vitepress/flux/} →
 \end{longtable}
 }
 
-\noindent\emph{Engine:} \texttt{src/weyl.c} + \texttt{src/desc\_clean.c}
-(float-free, no external deps). \emph{Certs:}
-\texttt{src/test\_weyl.c}. \emph{Parity:}
-\texttt{script/weyl/parity.\{c,mjs\}}. \emph{Provenance:}
-\texttt{weyl\_gitrev} = \texttt{b3538be}. \emph{Live reading:}
-\texttt{planckfield.site/weyl-paper5}.
+{\sloppy\noindent\emph{Engine:} \texttt{src/weyl.c} +
+\texttt{src/desc\_clean.c} (float-free, no external deps).
+\emph{Certs:} \texttt{src/test\_weyl.c}. \emph{Parity:}
+\texttt{script/weyl/parity.c} and \texttt{parity.mjs}.
+\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{b3538be}.
+\emph{Live reading:} \texttt{planckfield.site/weyl-paper5}.\par}
 
 \end{document}

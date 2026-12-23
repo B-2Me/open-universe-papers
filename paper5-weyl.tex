@@ -2,6 +2,7 @@
 % weyl (Engine v4), frozen kernel b3538be (tag v4.6.0)
 % Build: pdflatex (or xelatex) paper5-weyl.tex  — no external figure files
 \documentclass[11pt]{article}
+\PassOptionsToPackage{table}{xcolor}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
@@ -556,13 +557,15 @@ constant, or function in \texttt{src/weyl.c} /
 \texttt{src/desc\_clean.c} on the right.
 
 {\small
+\renewcommand{\arraystretch}{1.12}
+\rowcolors{2}{gray!7}{}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\footnotesize\raggedright\arraybackslash}p{0.54\linewidth}@{}}
 \toprule
 \textbf{physics (this paper)} & \textbf{code (\texttt{weyl.c} /
 \texttt{desc\_clean.c})} \\
 \midrule
 \endhead
-\multicolumn{2}{@{}l}{\emph{the site record and the fields}} \\
+\rowcolor{gray!16}\multicolumn{2}{@{}l}{\emph{the site record and the fields}} \\
 \addlinespace[2pt]
 $384\,\mathrm{B}$ integer site record & \texttt{struct NodeState},
   pinned by \texttt{\_Static\_assert(sizeof(NodeState)==384)} \\
@@ -591,7 +594,7 @@ chiral $SU(2)_L$ + Higgs sector & quaternion links \texttt{W},
   chromoelectric \texttt{EW}, site Higgs \texttt{H},
   \texttt{PiH} \\
 \midrule
-\multicolumn{2}{@{}l}{\emph{ledgers and solvency}} \\
+\rowcolor{gray!16}\multicolumn{2}{@{}l}{\emph{ledgers and solvency}} \\
 \addlinespace[2pt]
 exchange quantum & \texttt{W\_QUANT} $=2^{20}$ \\
 sub-quantum banks & \texttt{waveRem}, \texttt{rhoDamp},
@@ -610,8 +613,8 @@ Gauss identity & $\sum$\texttt{rhoDamp[0]} $=2\cdot$\texttt{WHEAT};
   \texttt{gauss\_err} $=0$ site-by-site \\
 mint invariant & \texttt{weyl\_wave\_mints} $=0$ (gated) \\
 \midrule
-\multicolumn{2}{@{}l}{\emph{instruments and the measurement
-chain}} \\
+\rowcolor{gray!16}\multicolumn{2}{@{}l}{\emph{instruments and the
+measurement chain}} \\
 \addlinespace[2pt]
 instrument bitmask & \texttt{wall}: \texttt{WALL\_DET}
   (\texttt{0x01} absorbing detector), \texttt{WALL\_WP}
@@ -642,7 +645,7 @@ WASM-side ancilla ops & \texttt{weyl\_desc\_path\_gate}
 warm-bath record aging & \texttt{weyl\_decoh\_clock} — the one
   surviving authored dial (\S\ref{sec:open}) \\
 \midrule
-\multicolumn{2}{@{}l}{\emph{harnesses and provenance}} \\
+\rowcolor{gray!16}\multicolumn{2}{@{}l}{\emph{harnesses and provenance}} \\
 \addlinespace[2pt]
 native cert suite & \texttt{src/test\_weyl.c} (W0--W31) \\
 parity harness & \texttt{script/weyl/parity.\{c,mjs\}};

@@ -65,8 +65,8 @@ cheat codes somewhere before it can reproduce even weak-field
 physics.
 
 This paper reports the constructive counterexample: a float-free
-$384\,\mathrm{B}$-per-site integer lattice (Engine v4, source file
-\texttt{weyl.c}) in which every interaction — Coulomb repulsion,
+integer lattice (Engine v4, source file \texttt{weyl.c}) holding a
+$384$-byte record per site, in which every interaction — Coulomb repulsion,
 cyclotron orbits, Shapiro delay, frame dragging, detector clicks,
 and collapse — emerges from local accounting rules and \emph{zero
 authored force laws}. There is no $q(E+v\times B)$ push anywhere in
@@ -113,7 +113,7 @@ a pinned record table & entanglement bookkeeping lived at fixed
 The code symbols behind each row are mapped in
 Appendix~\ref{app:rosetta}. The certified endpoint: 32 cert groups
 (W0--W31), all passing natively and bit-identically on the WASM
-build, inside a $384\,\mathrm{B}$ site record whose size is
+build, inside a $384$-byte site record whose size is
 pinned by a compile-time assertion.
 
 \section{How the Lattice Works — Geometry and Solvency Instead of
@@ -565,7 +565,7 @@ constant, or function in \texttt{src/weyl.c} /
 \endhead
 \rowcolor{accent!18}\multicolumn{2}{@{}l}{\emph{the site record and the fields}} \\
 \addlinespace[2pt]
-$384\,\mathrm{B}$ integer site record & \texttt{struct NodeState},
+$384$-byte integer site record & \texttt{struct NodeState},
   pinned by \texttt{\_Static\_assert(sizeof(NodeState)==384)} \\
 $L$/$R$ chiral halves; species doublet &
   \texttt{psi[8]}, \texttt{psi1[8]} — $8\times$\texttt{int32}

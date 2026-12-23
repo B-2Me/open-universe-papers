@@ -114,7 +114,7 @@ drawn: `bondTab` remains axiomatic, flagged rather than hidden.
 ### Paper V — The 384-Byte Counterexample (`paper5-weyl.pdf`, ~6pp)
 
 *Where it came from:* the full Engine v4 campaign (M1–M11) —
-`weyl.c`, a float-free `384 B`-per-site integer lattice carrying
+`weyl.c`, a float-free `384`-byte-per-site integer lattice carrying
 two chiral Q1.20 bispinors, a canonical `U(1)` holonomy, a chiral
 `SU(2)_L`+Higgs sector, and a scalar-clock + ADM-shift gravity
 sector — all under one solvency ledger (`strict_thermo`, zero

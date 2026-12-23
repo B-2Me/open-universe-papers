@@ -39,7 +39,7 @@ site live in [`B-2Me/open-universe`](https://github.com/B-2Me/open-universe).
 - **Paper V — The 384-Byte Counterexample** (`paper5-weyl.pdf`,
   ~6pp, source `paper5-weyl.tex`) — `weyl` (Engine v4): the
   constructive counterexample — a float-free, strictly local
-  `384 B`-per-site integer lattice runs weak-field
+  `384`-byte-per-site integer lattice runs weak-field
   electromagnetism **and** gravity from a 2×2 link-handshake
   mirror (universal cadence × charge-signed phase), forcing
   `c_EM = α²` and `γ_PPN = 1` with no PPN dial, and runs the full

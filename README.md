@@ -36,6 +36,20 @@ site live in [`B-2Me/open-universe`](https://github.com/B-2Me/open-universe).
   dynamic $\mathbb{Z}_2$ gauge backreaction, and a sealed
   $W_{\rm QUANT} = 2^{20}$ wave↔matter↔gauge loop — all in
   36 bytes/site, with the `bondTab` Bell floor drawn explicitly.
+- **Paper V — The 384-Byte Counterexample** (`paper5-weyl.pdf`,
+  ~6pp, source `paper5-weyl.tex`) — `weyl` (Engine v4): the
+  constructive counterexample — a float-free, strictly local
+  `384 B`-per-site integer lattice runs weak-field
+  electromagnetism **and** gravity from a 2×2 link-handshake
+  mirror (universal cadence × charge-signed phase), forcing
+  `c_EM = α²` and `γ_PPN = 1` with no PPN dial, and runs the full
+  funded measurement chain — click detectors, Englert
+  `V² + D² = 1` swept by bath funding alone, and a delayed-choice
+  quantum eraser (`V_cond(±1) = ±1.000`, `0/0` after the ancilla
+  pays the bath). All 32 cert groups (W0–W31) + 8-leg
+  native↔WASM parity; bounds audit vs cavity/LHAASO/Cassini/
+  Landauer/LAGEOS in the main body. Freeze: tag `v4.6.0`
+  (`b3538be`).
 
 `COVER-NOTE.md` carries the reviewer-facing summary (the M1–M5
 freeze note plus the Paper III/IV addenda).
@@ -45,18 +59,24 @@ freeze note plus the Paper III/IV addenda).
 Every headline number traces to a committed harness in the code
 repo — **8/8 gate certs pass native (gcc) and WASM (emcc)** on the
 Paper II/III engine; **11/11 native certs + WASM parity** on
-bravais3 (`resid_total = 0`, `mints = 0`):
+bravais3 (`resid_total = 0`, `mints = 0`); **32/32 cert groups
+(W0–W31) + 8-leg native↔WASM parity** on weyl
+(`hash8 = 9712397341367763785`, `resid_total = 0`):
 
-- Engines: `src/moore26.c`, `src/bravais.c`, `src/bravais3.c`
+- Engines: `src/moore26.c`, `src/bravais.c`, `src/bravais3.c`,
+  `src/weyl.c` (+ `src/desc_clean.c`)
 - Gates: `src/test_bravais.c`, `src/test_bravais3.c`,
-  `script/rellink/bravais-cert.mjs`, `script/verify-v3.mjs`
+  `src/test_weyl.c`, `script/rellink/bravais-cert.mjs`,
+  `script/verify-v3.mjs`, `script/verify-weyl.mjs`,
+  `script/weyl/parity.{c,mjs}`
 - Manifests: each paper's Appendix A
 - Freeze points: tag `m1-m5` (Papers I–II), tag `paper3-bravais`
-  (Paper III, at `97bf79b`), tag `v3.0.0` (Paper IV, at `d34434b`)
+  (Paper III, at `97bf79b`), tag `v3.0.0` (Paper IV, at `d34434b`),
+  tag `v4.6.0` (Paper V, at `b3538be`)
 
-Live reading versions of all four papers are on the docs site
+Live reading versions of all five papers are on the docs site
 (`/moore26-paper1`, `/bravais-paper2`, `/bravais-paper3`,
-`/bravais-paper4`).
+`/bravais-paper4`, `/weyl-paper5`).
 
 ## Citing
 

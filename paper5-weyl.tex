@@ -1,5 +1,5 @@
 % Paper V — The 384-Byte Counterexample
-% weyl (Engine v5.1.1), frozen kernel 5f1b81b
+% weyl (Engine v5.2), frozen kernel d51df1e
 % Build: pdflatex (or xelatex) paper5-weyl.tex  — no external figure files
 \documentclass[11pt]{article}
 \PassOptionsToPackage{table}{xcolor}
@@ -26,7 +26,7 @@
   local heat}
 \author{Nathan R\\ \small open-universe substrate campaign\\ \small
   \texttt{github.com/B-2Me/open-universe}}
-\date{Paper V · December 2026 · frozen kernel \texttt{5f1b81b}
+\date{Paper V · December 2026 · frozen kernel \texttt{d51df1e}
   (Engine \texttt{v5.1})}
 
 \begin{document}
@@ -62,7 +62,7 @@ cheat codes somewhere before it can reproduce even weak-field
 physics.
 
 This paper reports the constructive counterexample: a float-free
-integer lattice (Engine v5.1.1, source file \texttt{weyl.c}) holding a
+integer lattice (Engine v5.2, source file \texttt{weyl.c}) holding a
 $384$-byte record per site, in which every interaction — Coulomb repulsion,
 cyclotron orbits, Shapiro delay, frame dragging, detector clicks,
 and collapse — emerges from local accounting rules and \emph{zero
@@ -109,7 +109,7 @@ a pinned record table & entanglement bookkeeping lived at fixed
 
 The code symbols behind each row are mapped in
 Appendix~\ref{app:rosetta}. The certified endpoint: 33 cert groups
-(W0--W32), all passing natively and bit-identically on the WASM
+(W0--W33), all passing natively and bit-identically on the WASM
 build, inside a $384$-byte site record whose size is
 pinned by a compile-time assertion.
 
@@ -503,12 +503,12 @@ they can be falsified in turn:
 \section{Reproducibility}\label{sec:repro}
 
 One command — \texttt{node script/verify-weyl.mjs} — runs the
-native W0--W32 cert suite (gcc, $\sim$10\,min), the 9-leg
+native W0--W33 cert suite (gcc, $\sim$10\,min), the 9-leg
 native$\leftrightarrow$WASM parity seal
-($\mathrm{hash9}=14917690652318992707$ on both sides), and a
+($\mathrm{hash9}=436176258156850542$ on both sides), and a
 provenance gate that refuses to pass unless the engine revision
 baked into the shipped WASM artifact equals the kernel's
-last-touch commit \texttt{5f1b81b} (read back by
+last-touch commit \texttt{d51df1e} (read back by
 \texttt{git log -1} on \texttt{src/weyl.c}). The live
 demo at \texttt{planckfield.site/flux-demo} runs the identical
 artifact — its \emph{quantum eraser} preset is
@@ -541,6 +541,9 @@ W29--W31 & $\pm\beta$ frame dragging, flux-guided carriers + swap,
 W32 & Schwinger pair production — Lorentz-invariant
   $E_{\mathrm{eff}}$ tunneling, funded $+q/{-}q$ injection,
   capacitor discharge \\
+W33 & momentum conservation + detector recoil — relativistic
+  $\rho_E$ gravitation restores Newton's 3rd law at unequal $\mu$,
+  \texttt{DET\_RECOIL} telescoping seal, neutral pair injection \\
 parity $\times9$ & native$\leftrightarrow$WASM bit-seal of every
   sector on one accumulated grid state \\
 \bottomrule
@@ -647,12 +650,12 @@ warm-bath record aging & \texttt{weyl\_decoh\_clock} — the one
 \midrule
 \rowcolor{accent!18}\multicolumn{2}{@{}l}{\emph{harnesses and provenance}} \\
 \addlinespace[2pt]
-native cert suite & \texttt{src/test\_weyl.c} (W0--W32) \\
+native cert suite & \texttt{src/test\_weyl.c} (W0--W33) \\
 parity harness & \texttt{script/weyl/parity.\{c,mjs\}};
-  \texttt{hash9}$=14917690652318992707$ \\
+  \texttt{hash9}$=436176258156850542$ \\
 one-command gate & \texttt{script/verify-weyl.mjs} \\
 baked revision & \texttt{weyl\_gitrev} $=$
-  \texttt{5f1b81b}, baked into
+  \texttt{d51df1e}, baked into
   \texttt{docs/public/wasm/flux/flux.js} (\texttt{createFlux}) \\
 live instrument & \texttt{docs/.vitepress/flux/} →
   \texttt{planckfield.site/flux-demo} \\
@@ -664,7 +667,7 @@ live instrument & \texttt{docs/.vitepress/flux/} →
 \texttt{src/desc\_clean.c} (float-free, no external deps).
 \emph{Certs:} \texttt{src/test\_weyl.c}. \emph{Parity:}
 \texttt{script/weyl/parity.c} and \texttt{parity.mjs}.
-\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{5f1b81b}.
+\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{d51df1e}.
 \emph{Live reading:} \texttt{planckfield.site/weyl-paper5}.\par}
 
 \end{document}

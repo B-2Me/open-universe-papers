@@ -1,5 +1,5 @@
 % Paper V — The 384-Byte Counterexample
-% weyl (Engine v4), frozen kernel b3538be (tag v4.6.0)
+% weyl (Engine v5.1), frozen kernel 49efec3
 % Build: pdflatex (or xelatex) paper5-weyl.tex  — no external figure files
 \documentclass[11pt]{article}
 \PassOptionsToPackage{table}{xcolor}
@@ -26,8 +26,8 @@
   local heat}
 \author{Nathan R\\ \small open-universe substrate campaign\\ \small
   \texttt{github.com/B-2Me/open-universe}}
-\date{Paper V · December 2026 · frozen kernel \texttt{b3538be} (tag
-  \texttt{v4.6.0})}
+\date{Paper V · December 2026 · frozen kernel \texttt{49efec3}
+  (Engine \texttt{v5.1})}
 
 \begin{document}
 \maketitle
@@ -62,7 +62,7 @@ cheat codes somewhere before it can reproduce even weak-field
 physics.
 
 This paper reports the constructive counterexample: a float-free
-integer lattice (Engine v4, source file \texttt{weyl.c}) holding a
+integer lattice (Engine v5.1, source file \texttt{weyl.c}) holding a
 $384$-byte record per site, in which every interaction — Coulomb repulsion,
 cyclotron orbits, Shapiro delay, frame dragging, detector clicks,
 and collapse — emerges from local accounting rules and \emph{zero
@@ -108,8 +108,8 @@ a pinned record table & entanglement bookkeeping lived at fixed
 \end{center}
 
 The code symbols behind each row are mapped in
-Appendix~\ref{app:rosetta}. The certified endpoint: 32 cert groups
-(W0--W31), all passing natively and bit-identically on the WASM
+Appendix~\ref{app:rosetta}. The certified endpoint: 33 cert groups
+(W0--W32), all passing natively and bit-identically on the WASM
 build, inside a $384$-byte site record whose size is
 pinned by a compile-time assertion.
 
@@ -502,12 +502,12 @@ they can be falsified in turn:
 \section{Reproducibility}\label{sec:repro}
 
 One command — \texttt{node script/verify-weyl.mjs} — runs the
-native W0--W31 cert suite (gcc, $\sim$10\,min), the 8-leg
+native W0--W32 cert suite (gcc, $\sim$10\,min), the 9-leg
 native$\leftrightarrow$WASM parity seal
-($\mathrm{hash8}=9712397341367763785$ on both sides), and a
+($\mathrm{hash9}=5733310454939262712$ on both sides), and a
 provenance gate that refuses to pass unless the engine revision
 baked into the shipped WASM artifact equals the kernel's
-last-touch commit \texttt{b3538be} (read back by
+last-touch commit \texttt{49efec3} (read back by
 \texttt{git log -1} on \texttt{src/weyl.c}). The live
 demo at \texttt{planckfield.site/flux-demo} runs the identical
 artifact — its \emph{quantum eraser} preset is
@@ -643,12 +643,12 @@ warm-bath record aging & \texttt{weyl\_decoh\_clock} — the one
 \midrule
 \rowcolor{accent!18}\multicolumn{2}{@{}l}{\emph{harnesses and provenance}} \\
 \addlinespace[2pt]
-native cert suite & \texttt{src/test\_weyl.c} (W0--W31) \\
+native cert suite & \texttt{src/test\_weyl.c} (W0--W32) \\
 parity harness & \texttt{script/weyl/parity.\{c,mjs\}};
-  \texttt{hash8}$=9712397341367763785$ \\
+  \texttt{hash9}$=5733310454939262712$ \\
 one-command gate & \texttt{script/verify-weyl.mjs} \\
 baked revision & \texttt{weyl\_gitrev} $=$
-  \texttt{b3538be}, baked into
+  \texttt{49efec3}, baked into
   \texttt{docs/public/wasm/flux/flux.js} (\texttt{createFlux}) \\
 live instrument & \texttt{docs/.vitepress/flux/} →
   \texttt{planckfield.site/flux-demo} \\
@@ -660,7 +660,7 @@ live instrument & \texttt{docs/.vitepress/flux/} →
 \texttt{src/desc\_clean.c} (float-free, no external deps).
 \emph{Certs:} \texttt{src/test\_weyl.c}. \emph{Parity:}
 \texttt{script/weyl/parity.c} and \texttt{parity.mjs}.
-\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{b3538be}.
+\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{49efec3}.
 \emph{Live reading:} \texttt{planckfield.site/weyl-paper5}.\par}
 
 \end{document}

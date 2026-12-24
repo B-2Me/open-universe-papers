@@ -1,5 +1,5 @@
 % Paper V — The 384-Byte Counterexample
-% weyl (Engine v5.2), frozen kernel d51df1e
+% weyl (Engine v5.2.1), frozen kernel c3313f1
 % Build: pdflatex (or xelatex) paper5-weyl.tex  — no external figure files
 \documentclass[11pt]{article}
 \PassOptionsToPackage{table}{xcolor}
@@ -26,8 +26,8 @@
   local heat}
 \author{Nathan R\\ \small open-universe substrate campaign\\ \small
   \texttt{github.com/B-2Me/open-universe}}
-\date{Paper V · December 2026 · frozen kernel \texttt{d51df1e}
-  (Engine \texttt{v5.1})}
+\date{Paper V · December 2026 · frozen kernel \texttt{c3313f1}
+  (Engine \texttt{v5.2.1})}
 
 \begin{document}
 \maketitle
@@ -62,7 +62,7 @@ cheat codes somewhere before it can reproduce even weak-field
 physics.
 
 This paper reports the constructive counterexample: a float-free
-integer lattice (Engine v5.2, source file \texttt{weyl.c}) holding a
+integer lattice (Engine v5.2.1, source file \texttt{weyl.c}) holding a
 $384$-byte record per site, in which every interaction — Coulomb repulsion,
 cyclotron orbits, Shapiro delay, frame dragging, detector clicks,
 and collapse — emerges from local accounting rules and \emph{zero
@@ -108,7 +108,7 @@ a pinned record table & entanglement bookkeeping lived at fixed
 \end{center}
 
 The code symbols behind each row are mapped in
-Appendix~\ref{app:rosetta}. The certified endpoint: 33 cert groups
+Appendix~\ref{app:rosetta}. The certified endpoint: 34 cert groups
 (W0--W33), all passing natively and bit-identically on the WASM
 build, inside a $384$-byte site record whose size is
 pinned by a compile-time assertion.
@@ -508,7 +508,7 @@ native$\leftrightarrow$WASM parity seal
 ($\mathrm{hash9}=436176258156850542$ on both sides), and a
 provenance gate that refuses to pass unless the engine revision
 baked into the shipped WASM artifact equals the kernel's
-last-touch commit \texttt{d51df1e} (read back by
+last-touch commit \texttt{c3313f1} (read back by
 \texttt{git log -1} on \texttt{src/weyl.c}). The live
 demo at \texttt{planckfield.site/flux-demo} runs the identical
 artifact — its \emph{quantum eraser} preset is
@@ -655,7 +655,7 @@ parity harness & \texttt{script/weyl/parity.\{c,mjs\}};
   \texttt{hash9}$=436176258156850542$ \\
 one-command gate & \texttt{script/verify-weyl.mjs} \\
 baked revision & \texttt{weyl\_gitrev} $=$
-  \texttt{d51df1e}, baked into
+  \texttt{c3313f1}, baked into
   \texttt{docs/public/wasm/flux/flux.js} (\texttt{createFlux}) \\
 live instrument & \texttt{docs/.vitepress/flux/} →
   \texttt{planckfield.site/flux-demo} \\
@@ -667,7 +667,7 @@ live instrument & \texttt{docs/.vitepress/flux/} →
 \texttt{src/desc\_clean.c} (float-free, no external deps).
 \emph{Certs:} \texttt{src/test\_weyl.c}. \emph{Parity:}
 \texttt{script/weyl/parity.c} and \texttt{parity.mjs}.
-\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{d51df1e}.
+\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{c3313f1}.
 \emph{Live reading:} \texttt{planckfield.site/weyl-paper5}.\par}
 
 \end{document}

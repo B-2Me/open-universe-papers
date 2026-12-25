@@ -1,5 +1,5 @@
 % Paper V — The 384-Byte Counterexample
-% weyl (Engine v5.2.1), frozen kernel c3313f1
+% weyl (Engine v5.3), frozen kernel 43f1e04
 % Build: pdflatex (or xelatex) paper5-weyl.tex  — no external figure files
 \documentclass[11pt]{article}
 \PassOptionsToPackage{table}{xcolor}
@@ -26,8 +26,8 @@
   local heat}
 \author{Nathan R\\ \small open-universe substrate campaign\\ \small
   \texttt{github.com/B-2Me/open-universe}}
-\date{Paper V · December 2026 · frozen kernel \texttt{c3313f1}
-  (Engine \texttt{v5.2.1})}
+\date{Paper V · December 2026 · frozen kernel \texttt{43f1e04}
+  (Engine \texttt{v5.3})}
 
 \begin{document}
 \maketitle
@@ -62,7 +62,7 @@ cheat codes somewhere before it can reproduce even weak-field
 physics.
 
 This paper reports the constructive counterexample: a float-free
-integer lattice (Engine v5.2.1, source file \texttt{weyl.c}) holding a
+integer lattice (Engine v5.3, source file \texttt{weyl.c}) holding a
 $384$-byte record per site, in which every interaction — Coulomb repulsion,
 cyclotron orbits, Shapiro delay, frame dragging, detector clicks,
 and collapse — emerges from local accounting rules and \emph{zero
@@ -108,8 +108,8 @@ a pinned record table & entanglement bookkeeping lived at fixed
 \end{center}
 
 The code symbols behind each row are mapped in
-Appendix~\ref{app:rosetta}. The certified endpoint: 34 cert groups
-(W0--W33), all passing natively and bit-identically on the WASM
+Appendix~\ref{app:rosetta}. The certified endpoint: 35 cert groups
+(W0--W34), all passing natively and bit-identically on the WASM
 build, inside a $384$-byte site record whose size is
 pinned by a compile-time assertion.
 
@@ -485,9 +485,13 @@ they can be falsified in turn:
   link metric) is the first open Engine v5 wall.
 \item \textbf{Pair channel, narrowly scoped.} A funded Schwinger
   channel now tears real $+q/{-}q$ pairs out of supercritical links
-  [W32] — but each pair is a bookkeeping-level injection onto two
-  fixed species registers: no annihilation return path, no third
-  flavor, no structure beyond the rest-mass quantum.
+  [W32], and the return path is certified: overlapping $+q/{-}q$
+  rest pairs convert their freed wave energy into symmetric
+  back-to-back EM radiation — $99.99\%$ conversion, flux asymmetry
+  $0.034$, net EM momentum $0.0027$ of emitted energy, ledger
+  bit-exact [W34]. Each pair is still a bookkeeping-level
+  injection onto two fixed species registers: no third flavor, no
+  structure beyond the rest-mass quantum.
 \item \textbf{Bookkeeping, not amplitudes.} The entanglement
   records track spin and parity structure contractively; the Born
   rule enters only through the engineered $|\psi|^2$-weighted
@@ -503,16 +507,17 @@ they can be falsified in turn:
 \section{Reproducibility}\label{sec:repro}
 
 One command — \texttt{node script/verify-weyl.mjs} — runs the
-native W0--W33 cert suite (gcc, $\sim$10\,min), the 9-leg
+native W0--W34 cert suite (gcc, $\sim$15\,min), the 10-leg
 native$\leftrightarrow$WASM parity seal
-($\mathrm{hash9}=436176258156850542$ on both sides), and a
+($\mathrm{hash10}=5763784002413311561$ on both sides), and a
 provenance gate that refuses to pass unless the engine revision
 baked into the shipped WASM artifact equals the kernel's
-last-touch commit \texttt{c3313f1} (read back by
+last-touch commit \texttt{43f1e04} (read back by
 \texttt{git log -1} on \texttt{src/weyl.c}). The live
 demo at \texttt{planckfield.site/flux-demo} runs the identical
 artifact — its \emph{quantum eraser} preset is
-\S\ref{sec:meas}'s W31 chain with all seven sensor modes exposed.
+\S\ref{sec:meas}'s W31 chain with all seven sensor modes exposed,
+and its \emph{annihilation} preset is the W34a rest-pair flash.
 
 \appendix
 
@@ -544,7 +549,12 @@ W32 & Schwinger pair production — Lorentz-invariant
 W33 & momentum conservation + detector recoil — relativistic
   $\rho_E$ gravitation restores Newton's 3rd law at unequal $\mu$,
   \texttt{DET\_RECOIL} telescoping seal, neutral pair injection \\
-parity $\times9$ & native$\leftrightarrow$WASM bit-seal of every
+W34 & funded pair annihilation — the EM$\to$matter$\to$EM cycle
+  closes: rest-pair PET flash ($\mathrm{conv}=1.000$,
+  asym $0.034$, $4|P_{\rm em}|/H_{\rm em}=0.0027$), head-on vs.\
+  miss vs.\ same-$q$ gating on $64^3$, $2{,}211$-pair boil-off
+  re-annihilation ($99.2\%$), resid $=0$ \\
+parity $\times10$ & native$\leftrightarrow$WASM bit-seal of every
   sector on one accumulated grid state \\
 \bottomrule
 \end{tabular}
@@ -580,6 +590,10 @@ proper-time clock $|\langle L^\dagger R\rangle|$ &
   \texttt{coh} / \texttt{xi2} registers \\
 antimatter mirror $C(\psi)$ & charge conjugation — a
   zero-multiply involution on the bispinor \\
+pair annihilation return path & \texttt{weyl\_annih},
+  \texttt{annih\_phase}, \texttt{apply\_eloop};
+  counters \texttt{weyl\_annih\_events},
+  \texttt{weyl\_annih\_blocked}, \texttt{weyl\_annih\_em} \\
 link phase, field momentum, source &
   \texttt{A[3]} (\texttt{int64}), \texttt{E[3]}, \texttt{J[3]}
   (\texttt{int32}); turn quantum \texttt{PHASE\_P} $=2^{16}$
@@ -650,12 +664,12 @@ warm-bath record aging & \texttt{weyl\_decoh\_clock} — the one
 \midrule
 \rowcolor{accent!18}\multicolumn{2}{@{}l}{\emph{harnesses and provenance}} \\
 \addlinespace[2pt]
-native cert suite & \texttt{src/test\_weyl.c} (W0--W33) \\
+native cert suite & \texttt{src/test\_weyl.c} (W0--W34) \\
 parity harness & \texttt{script/weyl/parity.\{c,mjs\}};
-  \texttt{hash9}$=436176258156850542$ \\
+  \texttt{hash10}$=5763784002413311561$ \\
 one-command gate & \texttt{script/verify-weyl.mjs} \\
 baked revision & \texttt{weyl\_gitrev} $=$
-  \texttt{c3313f1}, baked into
+  \texttt{43f1e04}, baked into
   \texttt{docs/public/wasm/flux/flux.js} (\texttt{createFlux}) \\
 live instrument & \texttt{docs/.vitepress/flux/} →
   \texttt{planckfield.site/flux-demo} \\
@@ -667,7 +681,7 @@ live instrument & \texttt{docs/.vitepress/flux/} →
 \texttt{src/desc\_clean.c} (float-free, no external deps).
 \emph{Certs:} \texttt{src/test\_weyl.c}. \emph{Parity:}
 \texttt{script/weyl/parity.c} and \texttt{parity.mjs}.
-\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{c3313f1}.
+\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{43f1e04}.
 \emph{Live reading:} \texttt{planckfield.site/weyl-paper5}.\par}
 
 \end{document}

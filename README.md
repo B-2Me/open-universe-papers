@@ -46,10 +46,12 @@ site live in [`B-2Me/open-universe`](https://github.com/B-2Me/open-universe).
   funded measurement chain — click detectors, Englert
   `V² + D² = 1` swept by bath funding alone, and a delayed-choice
   quantum eraser (`V_cond(±1) = ±1.000`, `0/0` after the ancilla
-  pays the bath). All 32 cert groups (W0–W31) + 8-leg
+  pays the bath). All 35 cert groups (W0–W34) + 10-leg
   native↔WASM parity; bounds audit vs cavity/LHAASO/Cassini/
-  Landauer/LAGEOS in the main body. Freeze: tag `v4.6.0`
-  (`b3538be`).
+  Landauer/LAGEOS in the main body, and the funded pair channel —
+  Schwinger production (W32) plus certified annihilation return
+  (W34: `conv=1.000`, `asym=0.034`, resid `=0`) — closing the
+  EM↔matter cycle. Anchor: `v5.3` (`43f1e04`).
 
 `COVER-NOTE.md` carries the reviewer-facing summary (the M1–M5
 freeze note plus the Paper III/IV addenda).
@@ -72,7 +74,7 @@ bravais3 (`resid_total = 0`, `mints = 0`); **32/32 cert groups
 - Manifests: each paper's Appendix A
 - Freeze points: tag `m1-m5` (Papers I–II), tag `paper3-bravais`
   (Paper III, at `97bf79b`), tag `v3.0.0` (Paper IV, at `d34434b`),
-  tag `v4.6.0` (Paper V, at `b3538be`)
+  `v5.3` (Paper V, at `43f1e04`)
 
 Live reading versions of all five papers are on the docs site
 (`/moore26-paper1`, `/bravais-paper2`, `/bravais-paper3`,

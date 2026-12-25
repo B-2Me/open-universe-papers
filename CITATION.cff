@@ -38,8 +38,8 @@ abstract: >-
   a 2x2 link-handshake mirror — forced gamma_PPN = 1, funded
   quantum measurement, Englert V^2+D^2 = 1, delayed-choice
   eraser — with observational bounds audited in-body).
-  Native + WASM cert gates: 8/8 (v2), 11/11 (v3), 32 cert
-  groups + 8-leg bit-parity (v4). Engines,
+  Native + WASM cert gates: 8/8 (v2), 11/11 (v3), 35 cert
+  groups + 10-leg bit-parity (v5.3). Engines,
   harnesses, and the live docs site:
   github.com/B-2Me/open-universe.
 keywords:

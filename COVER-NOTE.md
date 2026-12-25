@@ -4,7 +4,7 @@ Five preprints from the open-universe substrate campaign.
 Papers I–II are frozen at the `m1-m5` tag (`54c9646`); Paper III
 continues the same engine through `paper3-bravais`; Paper IV is
 the Engine v3 kernel frozen at `v3.0.0` (`d34434b`); Paper V is
-the Engine v4 kernel frozen at `v4.6.0` (`b3538be`).
+the Engine v4 kernel line, re-anchored through `v5.3` (`43f1e04`).
 
 ## How to read these papers
 
@@ -113,7 +113,7 @@ drawn: `bondTab` remains axiomatic, flagged rather than hidden.
 
 ### Paper V — The 384-Byte Counterexample (`paper5-weyl.pdf`, ~6pp)
 
-*Where it came from:* the full Engine v4 campaign (M1–M11) —
+*Where it came from:* the full Engine v4 campaign (M1–M14) —
 `weyl.c`, a float-free `384`-byte-per-site integer lattice carrying
 two chiral Q1.20 bispinors, a canonical `U(1)` holonomy, a chiral
 `SU(2)_L`+Higgs sector, and a scalar-clock + ADM-shift gravity
@@ -138,9 +138,10 @@ Yukawa seam that honestly fails LAGEOS. The electroweak sector
 (`W12–W19`, `W24`) stays a compressed generality appendix, not a
 claim to completeness.
 
-*Frozen at `v4.6.0` (`b3538be`);* one-command re-verification:
+*Re-anchored at `v5.3` (`43f1e04`);* one-command re-verification:
 `node script/verify-weyl.mjs`; live companion at `/flux-demo`
-(the `quantum eraser` preset is §4's W31 chain live).
+(the `quantum eraser` preset is §4's W31 chain live; the
+`annihilation` preset is W34a's rest-pair flash).
 
 ## Verification
 
@@ -157,9 +158,9 @@ claim to completeness.
   `node script/verify-v3.mjs` — plus the carrier arms, the
   `ε* = 0.2929` baseline dashboard, and numeric gates on the
   `dirac-*` spec harnesses.
-- Paper V (`v4.6.0` / `b3538be`): **32/32 cert groups (W0–W31)**
-  native + **8-leg native↔WASM bit-parity**
-  (`hash8 = 9712397341367763785`, `resid_total = 0`), gated by
+- Paper V (`v5.3` / `43f1e04`): **35/35 cert groups (W0–W34)**
+  native + **10-leg native↔WASM bit-parity**
+  (`hash10 = 5763784002413311561`, `resid_total = 0`), gated by
   `node script/verify-weyl.mjs` — including the `weyl_gitrev`
   provenance seal baked into the deployed `wasm/flux/flux.js`
   artifact.

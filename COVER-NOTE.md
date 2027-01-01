@@ -4,8 +4,8 @@ Five preprints from the open-universe substrate campaign.
 Papers I–II are frozen at the `m1-m5` tag (`54c9646`); Paper III
 continues the same engine through `paper3-bravais`; Paper IV is
 the Engine v3 kernel frozen at `v3.0.0` (`d34434b`); Paper V is
-the Engine v4 (`weyl`) preprint (PDF snapshot frozen at `v5.2.1` /
-`c3313f1`; live kernel extended to `v5.4` / `bf3c2e0`).
+the Engine v5 (`weyl`) preprint (PDF snapshot frozen at `v5.2.1` /
+`c3313f1`; live kernel extended to `v5.5` / `967ed74`).
 
 ## How to read these papers
 
@@ -167,15 +167,18 @@ recoil (`W33`).
 
 *PDF snapshot frozen at `v5.2.1` (`c3313f1`, `W0–W33`, 9 parity
 legs, `hash9 = 436176258156850542`).* *Live engine status
-(`v5.4` / `bf3c2e0`):* the repo kernel has since closed three
+(`v5.5` / `967ed74`):* the repo kernel has since closed four
 items flagged open in the `v5.2.1` PDF — funded pair
 annihilation (`W34`, `conv = 1.000`), a charge-selected `~183°`
-bound orbit with radiative burn (`W35`), and a Creutz
+bound orbit with radiative burn (`W35`), a Creutz
 microcanonical thermal bath (`W36`, calibrating `T` within `~2%`,
 crossing `~50%` firing at `E_res = T·ln2`, and retiring
-`weyl_decoh_clock` via zero-dial thermal aging), expanding the
-suite to 37 cert groups (`W0–W36`) and 11 parity legs
-(`hash11 = 10352933377747824700`). One-command re-verification:
+`weyl_decoh_clock` via zero-dial thermal aging), and local
+ℤ₂ link-parity exchange statistics (`W37`, boson bunching /
+fermion antibunching / vison + π-flux transmutation / funded
+erasure to `0.5`), expanding the suite to 38 cert groups
+(`W0–W37`) and 12 parity legs
+(`hash12 = 18057296516656669512`). One-command re-verification:
 `node script/verify-weyl.mjs`; live companion at `/flux-demo`.
 
 ## Verification
@@ -194,10 +197,10 @@ suite to 37 cert groups (`W0–W36`) and 11 parity legs
   gated by `node script/verify-v3.mjs` — plus the carrier arms,
   the `ε* = 0.2929` baseline dashboard, and numeric gates on the
   `dirac-*` spec harnesses.
-- Paper V (`v5.2.1` / `c3313f1` PDF snapshot → `v5.4` / `bf3c2e0`
+- Paper V (`v5.2.1` / `c3313f1` PDF snapshot → `v5.5` / `967ed74`
   live): **34 cert groups (`W0–W33`) + 9 parity legs** in the
-  PDF snapshot, extended to **37 cert groups (`W0–W36`) + 11
-  parity legs** in `v5.4` (`resid_total = 0`, `wave_mints = 0`,
+  PDF snapshot, extended to **38 cert groups (`W0–W37`) + 12
+  parity legs** in `v5.5` (`resid_total = 0`, `wave_mints = 0`,
   `gauss_err = 0`), gated end-to-end by
   `node script/verify-weyl.mjs`.
 - `script/rellink/bravais-cert.mjs` — Engine v2 WASM parity
@@ -230,7 +233,7 @@ suite to 37 cert groups (`W0–W36`) and 11 parity legs
 
 Repo `B-2Me/open-universe`, tags `m1-m5` (`54c9646`),
 `paper3-bravais`, `v3.0.0` (`d34434b`), `v5.2.1` (`c3313f1`,
-Paper V PDF snapshot), and `v5.4` (`bf3c2e0`, live `weyl`
+Paper V PDF snapshot), and `v5.5` (`967ed74`, live `weyl`
 kernel).
 Manuscript distribution: `B-2Me/open-universe-papers` (CC BY 4.0).
 Build/test/export procedures in `AGENTS.md`; failure-mode catalog

@@ -206,15 +206,15 @@ $\gamma=1$ when $\alpha\simeq1-\Phi$. No PPN parameter exists to
 turn — the bending factor is what locality produces.
 
 The same handshake reproduces the canonical weak-field checklist
-internally: a Shapiro delay of $+5$ ticks through an
+internally: a Shapiro delay of $+6$ ticks through an
 $\alpha_{\min}=0.65$ well [W21a] — the Cassini conjunction
-channel; inward beam bending of $dy=-3.19$ sites at impact
+channel; inward beam bending of $dy=-3.10$ sites at impact
 parameter $b=+4$, decisively in the GR band after the honest
 diffraction subtraction [W21b/c] — the Eddington/VLBI channel;
 an embedded clock deep in a well broadcasting at $0.622$ of its
 flat-space reference, matching $\alpha$ [W27a] — the
 Pound–Rebka channel; and two different-mass packets falling
-together to within $|dv|/|v_0|=0.087$ [W21d/W22] — the
+together to within $|dv|/|v_0|=0.088$ [W21d/W22] — the
 Galileo/MICROSCOPE weak-equivalence channel. $\alpha=0$ freezes a
 site's whole local dynamics outright — a horizon seam, not a dial.
 
@@ -263,7 +263,7 @@ sign-symmetrically at $v\approx\beta$ [W29a]; a self-sourced
 spinning $m=\pm1$ vortex grows a sign-flipping $\beta_t$ ring at
 exactly the linearized-GR gravitomagnetic ratio
 $G_\beta=4G_{\mathrm{GRAV}}$ [W29b]; and a cold vortex — no heat to
-pay the commits — drags nothing at all ($455{,}913$ declined
+pay the commits — drags nothing at all ($455{,}911$ declined
 commits, $\beta_t\equiv0$) [W29c]. \S\ref{sec:bounds} says honestly
 where the $\beta(r)$ profile fails the LAGEOS far-field comparison.
 
@@ -417,7 +417,8 @@ of site quanta equilibrates to a temperature three independent
 thermometers — demon mean, fluctuation slope, and
 EM-mode partition — agree on within a few percent
 [W36a]; the funded click fraction follows the Boltzmann tail
-$2^{-E_{\mathrm{res}}/T}$ across four cost decades, and
+$e^{-E_{\mathrm{res}}/T}$ across an $8\times$ cost range
+($c\in\{0.5,1,2,4\}$), and
 a live detector crosses at the Landauer point
 $E_{\mathrm{res}}=T\ln2$ [W36b]. Carriers
 parked in that bath age their path records with \emph{no
@@ -466,7 +467,7 @@ puts the result next to the published bound:
   colloidal experiments find $\sim k_BT\ln2$ per erased bit. The
   lattice now has a measured temperature — the
   demon/slope/EM thermometers agree [W36a] — and the
-  funded-click fraction tracks $2^{-E_{\mathrm{res}}/T}$
+  funded-click fraction tracks $e^{-E_{\mathrm{res}}/T}$
   through the Landauer crossing at $E_{\mathrm{res}}=T\ln2$
   [W36b]. \textbf{Quantitative match on the demon law.}
 \item \textbf{Frame dragging vs.\ LAGEOS.} LAGEOS/LARES measure
@@ -479,8 +480,8 @@ puts the result next to the published bound:
 \end{itemize}
 
 The honest seams stay in the main body rather than the footnotes:
-the sourcing kernels are screened by construction, the Landauer
-sector lacks a temperature scale, and no box this size reaches the
+the sourcing kernels are screened by construction, and no box
+this size reaches the
 $ka\sim10^{-15}$ regime the bounds probe. The claim is about
 \emph{measured discrete laws}.
 
@@ -671,7 +672,8 @@ refusal counters & \texttt{DET\_STARVED}, \texttt{REFUSED\_J},
   \texttt{GRAV\_STARVED} (\texttt{weyl\_det\_starved},
   \texttt{weyl\_refused\_j}, \texttt{weyl\_grav\_starved}) \\
 bank floor; ledger residual & \texttt{weyl\_wave\_remmin}
-  ($=0$); \texttt{resid\_total} ($=0$) \\
+  ($=0$ under \texttt{STRICT\_THERMO}; $>-\texttt{W\_QUANT}$
+  under \texttt{THERM\_ON}); \texttt{resid\_total} ($=0$) \\
 entropy channels & \texttt{WHEAT}, \texttt{ENT\_COND},
   \texttt{ENT\_GRAV}, \texttt{ENT\_DET}, \texttt{ENT\_DESC} —
   summed by \texttt{weyl\_entropy\_get(5)} \\
@@ -715,8 +717,8 @@ exchange ledger & \texttt{WDC\_STAT}, \texttt{WDC\_Z2},
   \texttt{weyl\_exch\_events},
   \texttt{weyl\_exch\_z2\_flips} \\
 bath-exchange aging & \texttt{THERM\_DH[]} gate
-  \texttt{THERM\_ON&&!DESC\_BATH\_SH}
-  \rightarrow \texttt{dc\_kick\_nbr(WDC\_PATH)} \\
+  \texttt{THERM\_ON\&\&!DESC\_BATH\_SH}
+  $\to$ \texttt{dc\_kick\_nbr(WDC/WDC\_PATH)} \\
 WASM-side ancilla ops & \texttt{weyl\_desc\_path\_gate}
   (mint/cnot/hadamard/kick) \\
 warm-bath record aging & \texttt{weyl\_decoh\_clock} — debug dial,
@@ -731,7 +733,7 @@ one-command gate & \texttt{script/verify-weyl.mjs} \\
 baked revision & \texttt{weyl\_gitrev} $=$
   \texttt{967ed74}, baked into
   \texttt{docs/public/wasm/flux/flux.js} (\texttt{createFlux}) \\
-live instrument & \texttt{docs/.vitepress/flux/} →
+live instrument & \texttt{docs/.vitepress/flux/} $\to$
   \texttt{planckfield.site/flux-demo} \\
 \bottomrule
 \end{longtable}

@@ -38,7 +38,7 @@ site live in [`B-2Me/open-universe`](https://github.com/B-2Me/open-universe).
   $W_{\rm QUANT} = 2^{20}$ wave↔matter↔gauge loop — all in
   36 bytes/site, with the `bondTab` Bell floor drawn explicitly.
 - **Paper V — The 384-Byte Counterexample** (`paper5-weyl.pdf`,
-  9pp, source `paper5-weyl.tex`) — `weyl` (Engine v5.5): the
+  10pp, source `paper5-weyl.tex`) — `weyl` (Engine v5.5): the
   constructive counterexample — a float-free, strictly local
   `384`-byte-per-site integer lattice runs weak-field
   electromagnetism **and** gravity from a 2×2 link-handshake
@@ -57,8 +57,8 @@ site live in [`B-2Me/open-universe`](https://github.com/B-2Me/open-universe).
   temperature (W36), and local ℤ₂ link-parity exchange
   statistics (W37). Anchor: `v5.5` (`967ed74`).
 
-`COVER-NOTE.md` carries the reviewer-facing summary (the M1–M5
-freeze note plus the Paper III/IV addenda).
+`COVER-NOTE.md` carries the reviewer-facing summary
+(Papers I–V).
 
 ## Verification & provenance
 

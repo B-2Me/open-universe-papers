@@ -131,7 +131,7 @@ open roadmap item.)*
 re-verification: `node script/verify-v3.mjs`; live companion at
 `/belt3-demo`.
 
-### Paper V — The 384-Byte Counterexample (`paper5-weyl.pdf`, 9pp)
+### Paper V — The 384-Byte Counterexample (`paper5-weyl.pdf`, 10pp)
 
 *Where it came from:* the claim that relativistic field
 dynamics, gauge structure, weak-field gravity, and quantum
@@ -151,7 +151,7 @@ cadence vs. symmetric/directional phase): bilateral endpoint
 consent ($\alpha_{\rm src}\alpha_{\rm dst}$) forces
 $c_{\rm EM} = \alpha^2$ and $\gamma_{\rm PPN} = 1$ with no dial
 (Shapiro delay, inward lensing, Pound–Rebka redshift, WEP at
-`0.087`), while directional cadence ($\pm\beta$) yields
+`0.088`), while directional cadence ($\pm\beta$) yields
 charge-blind frame dragging ($G_\beta = 4G_{\rm GRAV}$). On the
 quantum side, every instrument lives in the same `NodeState`
 solvency ledger: collapse tracks bath-heat payment, Englert

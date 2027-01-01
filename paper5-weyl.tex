@@ -1,5 +1,5 @@
 % Paper V — The 384-Byte Counterexample
-% weyl (Engine v5.3), frozen kernel 43f1e04
+% weyl (Engine v5.5), frozen kernel 967ed74
 % Build: pdflatex (or xelatex) paper5-weyl.tex  — no external figure files
 \documentclass[11pt]{article}
 \PassOptionsToPackage{table}{xcolor}
@@ -26,8 +26,8 @@
   local heat}
 \author{Nathan R\\ \small open-universe substrate campaign\\ \small
   \texttt{github.com/B-2Me/open-universe}}
-\date{Paper V · December 2026 · frozen kernel \texttt{43f1e04}
-  (Engine \texttt{v5.3})}
+\date{Paper V · January 2027 · frozen kernel \texttt{967ed74}
+  (Engine \texttt{v5.5})}
 
 \begin{document}
 \maketitle
@@ -44,7 +44,11 @@ mass-blind free fall, frame dragging) and a complete funded
 measurement chain, from click detectors through Englert
 complementarity ($V^2+D^2=1$, swept purely by the heat paid for
 each record) to a delayed-choice quantum eraser whose conditioned
-fringes recover at $\pm1.000$. Both interactions reduce to two
+fringes recover at $\pm1.000$ — and, newest, identical-particle
+exchange statistics read off a local $\mathbb{Z}_2$ link-parity
+algebra: bosons bunch, aligned fermions antibunch, and an authored
+vison (or $\pi$ flux) transmutes one into the other. Both
+interactions reduce to two
 link properties — universal cadence and charge-signed phase —
 and the symmetric-cadence cell alone forces
 $c_{\mathrm{EM}}=\alpha^2$, hence $\gamma_{\mathrm{PPN}}=1$ with no
@@ -62,7 +66,7 @@ cheat codes somewhere before it can reproduce even weak-field
 physics.
 
 This paper reports the constructive counterexample: a float-free
-integer lattice (Engine v5.3, source file \texttt{weyl.c}) holding a
+integer lattice (Engine v5.5, source file \texttt{weyl.c}) holding a
 $384$-byte record per site, in which every interaction — Coulomb repulsion,
 cyclotron orbits, Shapiro delay, frame dragging, detector clicks,
 and collapse — emerges from local accounting rules and \emph{zero
@@ -108,8 +112,8 @@ a pinned record table & entanglement bookkeeping lived at fixed
 \end{center}
 
 The code symbols behind each row are mapped in
-Appendix~\ref{app:rosetta}. The certified endpoint: 35 cert groups
-(W0--W34), all passing natively and bit-identically on the WASM
+Appendix~\ref{app:rosetta}. The certified endpoint: 38 cert groups
+(W0--W37), all passing natively and bit-identically on the WASM
 build, inside a $384$-byte site record whose size is
 pinned by a compile-time assertion.
 
@@ -406,6 +410,31 @@ transaction on surviving records, which is precisely why it is
 useful: it makes the cost accounting of complementarity and
 erasure explicit, in integer units, under one ledger.
 
+\textbf{The bath itself, and the price of being
+indistinguishable.} The warm reservoir those transactions pay
+into is now certified as a microcanonical bath: a uniform purse
+of site quanta equilibrates to a temperature three independent
+thermometers — demon mean, fluctuation slope, and
+EM-mode partition — agree on within a few percent
+[W36a]; the funded click fraction follows the Boltzmann tail
+$2^{-E_{\mathrm{res}}/T}$ across four cost decades, and
+a live detector crosses at the Landauer point
+$E_{\mathrm{res}}=T\ln2$ [W36b]. Carriers
+parked in that bath age their path records with \emph{no
+authored aging dial} — the committed link exchanges
+that thermalize the field are what evict coherence, monotone in
+$T$, at the relativistic $1/\gamma$ proper rate for a
+boosted twin [W36c]; a quench--recollect splitter then reads the
+aged pair's exchange fringe at the erased $0.5$ [W37e]. And the
+exchange sign itself is a local algebra, not an authored label:
+carrier hops through a shared vertex anticommute on a canonical
+$\mathbb{Z}_2$ link-parity plane, so aligned fermion
+pairs antibunch ($P_{\mathrm{anti}}=1.000$) where
+bosons bunch ($P_{\mathrm{bunch}}=1.000$), a spin
+singlet bunches bosonically, and an authored vison — or
+an enclosed $\pi$ flux — transmutes fermion
+to boson cleanly [W37a--d].
+
 \section{Confronting the Real Bounds}\label{sec:bounds}
 
 The counterexample earns its keep by risking falsification. The
@@ -435,9 +464,11 @@ puts the result next to the published bound:
   \textbf{PASS at linear order.}
 \item \textbf{Erasure vs.\ Landauer calorimetry.} Trapped-ion and
   colloidal experiments find $\sim k_BT\ln2$ per erased bit. The
-  lattice matches the \emph{topology} — erasure strictly
-  proportional to the funded fraction — but has no temperature
-  observable to fix the constant. \textbf{Structural match.}
+  lattice now has a measured temperature — the
+  demon/slope/EM thermometers agree [W36a] — and the
+  funded-click fraction tracks $2^{-E_{\mathrm{res}}/T}$
+  through the Landauer crossing at $E_{\mathrm{res}}=T\ln2$
+  [W36b]. \textbf{Quantitative match on the demon law.}
 \item \textbf{Frame dragging vs.\ LAGEOS.} LAGEOS/LARES measure
   $\sim31\,\mathrm{mas/yr}$ of $J/r^3$ nodal precession. The
   lattice's $\beta$ sources through a deliberately
@@ -496,9 +527,13 @@ they can be falsified in turn:
   records track spin and parity structure contractively; the Born
   rule enters only through the engineered $|\psi|^2$-weighted
   click probabilities of the funded detectors.
-\item \textbf{One surviving dial.} A single authored coupling for
-  warm-bath record aging remains on the ledger — declared, not
-  hidden.
+\item \textbf{Exchange-sector limits.} Exchange statistics are
+  a two-body local collision readout — no $N$-body
+  determinant, no continuum exchange integral. The last authored
+  aging dial is retired: bath records age on the committed
+  exchange ledger itself (\texttt{DESC\_BATH\_SH=0},
+  [W36c/W37e]); the debug dial remains compiled for harness
+  probing only.
 \item \textbf{Lattice spacing unmeasured.} The
   $a\lesssim10^{-15}$--$10^{-27}\,\mathrm{m}$ ceilings of
   \S\ref{sec:bounds} bound the regulator, not the substrate.
@@ -507,12 +542,12 @@ they can be falsified in turn:
 \section{Reproducibility}\label{sec:repro}
 
 One command — \texttt{node script/verify-weyl.mjs} — runs the
-native W0--W34 cert suite (gcc, $\sim$15\,min), the 10-leg
+native W0--W37 cert suite (gcc, $\sim$35\,min), the 12-leg
 native$\leftrightarrow$WASM parity seal
-($\mathrm{hash10}=5763784002413311561$ on both sides), and a
+($\mathrm{hash12}=18057296516656669512$ on both sides), and a
 provenance gate that refuses to pass unless the engine revision
 baked into the shipped WASM artifact equals the kernel's
-last-touch commit \texttt{43f1e04} (read back by
+last-touch commit \texttt{967ed74} (read back by
 \texttt{git log -1} on \texttt{src/weyl.c}). The live
 demo at \texttt{planckfield.site/flux-demo} runs the identical
 artifact — its \emph{quantum eraser} preset is
@@ -554,7 +589,21 @@ W34 & funded pair annihilation — the EM$\to$matter$\to$EM cycle
   asym $0.034$, $4|P_{\rm em}|/H_{\rm em}=0.0027$), head-on vs.\
   miss vs.\ same-$q$ gating on $64^3$, $2{,}211$-pair boil-off
   re-annihilation ($99.2\%$), resid $=0$ \\
-parity $\times10$ & native$\leftrightarrow$WASM bit-seal of every
+W35 & charge-selected bound orbit + radiative annihilation
+  — positronium winds past $180^\circ$, neutral escapes on
+  tangent, repel standoff, annih arm radiates $>30\%$ of
+  $2E_{0i}$ to EM \\
+W36 & Creutz microcanonical bath — triple thermometer
+  ($T_d\sim T_{sl}\sim T_{em}$, $H_E/H_B\approx1$), demon
+  $2^{-c}$ tail, live-det Landauer crossing at $T\ln2$,
+  zero-dial carrier aging (rest $S<2$ at $T{=}300$, boost
+  survives), CHUNK bit-parity \\
+W37 & local $\mathbb{Z}_2$ link parity + exchange statistics
+  — 30/30 shared-port anticommutations, HOM $P_b{=}1/P_a{=}1$
+  both seps, Pauli/50-50/0.75/singlet, vison + $\pi$-flux
+  transmutation, funded-WP + THERM soak erasure to $0.5$, CHUNK
+  bit-parity \\
+parity $\times12$ & native$\leftrightarrow$WASM bit-seal of every
   sector on one accumulated grid state \\
 \bottomrule
 \end{tabular}
@@ -657,19 +706,30 @@ merge readouts & \texttt{weyl\_desc\_merges},
   \texttt{weyl\_desc\_vis}, \texttt{weyl\_desc\_port},
   \texttt{weyl\_desc\_dist2}, \texttt{weyl\_desc\_overlap},
   \texttt{weyl\_desc\_overlap\_cond} \\
+$\mathbb{Z}_2$ link-parity plane & \texttt{Z2L[]},
+  \texttt{z2\_link\_flip},
+  \texttt{weyl\_z2\_flip}/\texttt{weyl\_z2\_get},
+  \texttt{z2\_hop\_parity} \\
+exchange ledger & \texttt{WDC\_STAT}, \texttt{WDC\_Z2},
+  \texttt{WDC\_EX\_BUNCH}/\texttt{WDC\_EX\_ANTI},
+  \texttt{weyl\_exch\_events},
+  \texttt{weyl\_exch\_z2\_flips} \\
+bath-exchange aging & \texttt{THERM\_DH[]} gate
+  \texttt{THERM\_ON&&!DESC\_BATH\_SH}
+  \rightarrow \texttt{dc\_kick\_nbr(WDC\_PATH)} \\
 WASM-side ancilla ops & \texttt{weyl\_desc\_path\_gate}
   (mint/cnot/hadamard/kick) \\
-warm-bath record aging & \texttt{weyl\_decoh\_clock} — the one
-  surviving authored dial (\S\ref{sec:open}) \\
+warm-bath record aging & \texttt{weyl\_decoh\_clock} — debug dial,
+  superseded by committed-ledger aging (\S\ref{sec:open}) \\
 \midrule
 \rowcolor{accent!18}\multicolumn{2}{@{}l}{\emph{harnesses and provenance}} \\
 \addlinespace[2pt]
-native cert suite & \texttt{src/test\_weyl.c} (W0--W34) \\
+native cert suite & \texttt{src/test\_weyl.c} (W0--W37) \\
 parity harness & \texttt{script/weyl/parity.\{c,mjs\}};
-  \texttt{hash10}$=5763784002413311561$ \\
+  \texttt{hash12}$=18057296516656669512$ \\
 one-command gate & \texttt{script/verify-weyl.mjs} \\
 baked revision & \texttt{weyl\_gitrev} $=$
-  \texttt{43f1e04}, baked into
+  \texttt{967ed74}, baked into
   \texttt{docs/public/wasm/flux/flux.js} (\texttt{createFlux}) \\
 live instrument & \texttt{docs/.vitepress/flux/} →
   \texttt{planckfield.site/flux-demo} \\
@@ -681,7 +741,7 @@ live instrument & \texttt{docs/.vitepress/flux/} →
 \texttt{src/desc\_clean.c} (float-free, no external deps).
 \emph{Certs:} \texttt{src/test\_weyl.c}. \emph{Parity:}
 \texttt{script/weyl/parity.c} and \texttt{parity.mjs}.
-\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{43f1e04}.
+\emph{Provenance:} \texttt{weyl\_gitrev} = \texttt{967ed74}.
 \emph{Live reading:} \texttt{planckfield.site/weyl-paper5}.\par}
 
 \end{document}
